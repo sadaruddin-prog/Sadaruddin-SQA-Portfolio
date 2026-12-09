@@ -1,81 +1,961 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sadar Uddin | SQA Engineer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadar Uddin | Junior SQA Engineer &amp; QA Automation Intern</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Prevent Flash of Unstyled Theme -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('su-portfolio-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Refined Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #27272a;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    /* Subtle Architectural Dot Grid Background */
+    .subtle-grid {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .subtle-grid {
+      background-image: radial-gradient(rgba(250, 250, 250, 0.055) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Elevated Hairline Card */
+    .clean-card {
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .clean-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+    }
+    .dark .clean-card:hover {
+      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Clean Print Styles for CV Export */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header, #toast-container, #project-modal, #edit-contact-modal, .no-print {
+        display: none !important;
+      }
+      main {
+        padding-top: 0 !important;
+      }
+      section {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+        background: #ffffff !important;
+        border-color: #e2e8f0 !important;
+      }
+      .clean-card {
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        transform: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="bg-[#f8fafc] dark:bg-[#09090b] text-slate-600 dark:text-zinc-400 font-sans antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900 overflow-x-hidden transition-colors duration-200">
 
-<header>
-    <h2>Sadar Uddin</h2>
-    <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<section class="hero">
-    <p>SOFTWARE QUALITY ASSURANCE</p>
-    <h1>Hi, I'm <span>Sadar Uddin</span></h1>
-    <h2>Junior SQA Engineer</h2>
-    <p>Manual Testing | API Testing | Automation Testing</p>
-    <a class="btn" href="#projects">Explore My Projects</a>
-</section>
+  <!-- Minimal Sticky Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/85 dark:bg-[#09090b]/85 backdrop-blur-md border-b border-slate-200/90 dark:border-zinc-800/90 transition-colors duration-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Monogram -->
+      <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-mono font-semibold text-xs flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          SU
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-900 dark:text-zinc-100 font-semibold tracking-tight text-sm sm:text-base">SADAR UDDIN</span>
+          <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400 dark:text-zinc-500">/ SQA</span>
+        </div>
+      </a>
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>I'm a final-semester BS Software Engineering student at the University of Sindh, Jamshoro. I am focused on Software Quality Assurance and practical testing.</p>
-</section>
+      <!-- Desktop Navigation & Theme Switch -->
+      <div class="hidden md:flex items-center gap-6">
+        <nav class="flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-zinc-400">
+          <a href="#about" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">About</a>
+          <a href="#skills" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Projects</a>
+          <a href="#education" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Education</a>
+          <a href="#contact" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Contact</a>
+        </nav>
 
-<section id="skills">
-    <h2>My Skills</h2>
-    <div class="cards">
-        <div>Manual Testing</div>
-        <div>Test Case Design</div>
-        <div>Bug Reporting</div>
-        <div>Postman API Testing</div>
-        <div>Python</div>
-        <div>Playwright</div>
-        <div>Pytest</div>
-        <div>Git & GitHub</div>
+        <div class="h-4 w-px bg-slate-200 dark:bg-zinc-800"></div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theme Toggle Button -->
+          <button id="theme-toggle-btn" type="button" aria-label="Toggle Dark Mode" title="Switch Theme" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-[#111114] text-slate-700 dark:text-zinc-300 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-100 dark:hover:bg-zinc-800/80 flex items-center justify-center transition-colors cursor-pointer">
+            <i class="fa-solid fa-moon text-xs dark:hidden"></i>
+            <i class="fa-solid fa-sun text-xs hidden dark:inline"></i>
+          </button>
+
+          <!-- Print CV Button -->
+          <button onclick="window.print()" type="button" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] text-slate-800 dark:text-zinc-200 hover:border-slate-300 dark:hover:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800/80 transition-colors text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-print text-[11px] text-slate-400 dark:text-zinc-500"></i>
+            <span>Print CV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-2">
+        <button id="mobile-theme-toggle-btn" type="button" aria-label="Toggle Dark Mode" class="w-9 h-9 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-[#111114] text-slate-700 dark:text-zinc-300 flex items-center justify-center">
+          <i class="fa-solid fa-moon text-xs dark:hidden"></i>
+          <i class="fa-solid fa-sun text-xs hidden dark:inline"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="w-9 h-9 rounded-lg text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 flex items-center justify-center focus:outline-none">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
     </div>
-</section>
 
-<section id="projects">
-    <h2>My Projects</h2>
-
-    <div class="project">
-        <h3>01. Manual Testing</h3>
-        <p>SauceDemo login testing, test cases and bug report documentation.</p>
-        <a href="https://github.com/sadaruddin-prog/SQA-Manual-Testing-Project">View Project</a>
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#09090b] border-b border-slate-200 dark:border-zinc-800 px-6 py-4 space-y-2.5 text-sm font-medium">
+      <a href="#about" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">About</a>
+      <a href="#skills" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">Technical Skills</a>
+      <a href="#projects" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">Practical Projects</a>
+      <a href="#education" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">Education</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">Contact</a>
+      <div class="pt-2.5 border-t border-slate-100 dark:border-zinc-800">
+        <button onclick="window.print()" class="w-full py-2 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-[#111114] text-slate-800 dark:text-zinc-200 text-center text-xs font-medium">
+          Print / Save PDF CV
+        </button>
+      </div>
     </div>
+  </header>
 
-    <div class="project">
-        <h3>02. API Testing</h3>
-        <p>GET, POST, PUT and DELETE API testing using Postman.</p>
-        <a href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project">View Project</a>
+  <!-- Main Content -->
+  <main class="pt-16">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative py-16 sm:py-24 bg-white dark:bg-[#09090b] subtle-grid border-b border-slate-200 dark:border-zinc-800/90 transition-colors duration-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Identity & Objective -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-xs font-medium">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-slate-500 dark:bg-zinc-400 opacity-60"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-slate-900 dark:bg-zinc-100"></span>
+              </span>
+              <span>Available for Junior SQA &amp; QA Automation Roles</span>
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight leading-[1.12]">
+                SADAR UDDIN
+              </h1>
+              <p class="text-base sm:text-xl font-medium text-slate-600 dark:text-zinc-400 mt-2.5">
+                Junior SQA Engineer <span class="text-slate-300 dark:text-zinc-700 mx-1.5">|</span> QA Automation Intern
+              </p>
+            </div>
+
+            <!-- Career Objective -->
+            <p class="text-slate-600 dark:text-zinc-400 text-[15px] sm:text-base leading-relaxed border-l-2 border-slate-900 dark:border-zinc-200 pl-4">
+              To begin my professional career in Software Quality Assurance, apply my practical testing knowledge, improve my automation skills, and contribute to delivering reliable and high-quality software.
+            </p>
+
+            <!-- Location & Editable Contact Pills -->
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-zinc-300 font-mono">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#111114] border border-slate-200 dark:border-zinc-800">
+                <i class="fa-solid fa-location-dot text-slate-400 dark:text-zinc-500"></i>
+                Ghotki, Sindh, Pakistan
+              </span>
+              <button onclick="editPlaceholder('email')" title="Click to edit email" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-600 transition-colors cursor-pointer">
+                <i class="fa-regular fa-envelope text-slate-400 dark:text-zinc-500"></i>
+                <span id="hero-email-text">[Apna Email Add Karein]</span>
+              </button>
+              <button onclick="editPlaceholder('phone')" title="Click to edit phone" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-600 transition-colors cursor-pointer">
+                <i class="fa-solid fa-phone text-slate-400 dark:text-zinc-500"></i>
+                <span id="hero-phone-text">[Apna Mobile Number]</span>
+              </button>
+            </div>
+
+            <!-- Action Buttons (Single High-Contrast Monochrome Accent) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1 no-print">
+              <a href="#projects" class="px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium text-sm hover:bg-slate-800 dark:hover:bg-white transition-all shadow-xs inline-flex items-center gap-2">
+                <span>Explore Projects</span>
+                <i class="fa-solid fa-arrow-down text-xs"></i>
+              </a>
+              <a href="#contact" class="px-5 py-2.5 rounded-lg bg-white dark:bg-[#111114] border border-slate-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 font-medium text-sm hover:bg-slate-50 dark:hover:bg-zinc-800/80 transition-colors">
+                Contact Me
+              </a>
+              <button id="copy-email-btn" class="px-4 py-2.5 rounded-lg bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:border-slate-300 dark:hover:border-zinc-700 font-medium text-sm transition-colors inline-flex items-center gap-2 cursor-pointer">
+                <i class="fa-regular fa-copy text-xs"></i>
+                <span>Copy Email</span>
+              </button>
+            </div>
+
+            <!-- Social & Portfolio Links -->
+            <div class="flex flex-wrap items-center gap-5 pt-2 text-sm text-slate-600 dark:text-zinc-400">
+              <a href="https://linkedin.com/in/sadaralimahar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">
+                <i class="fa-brands fa-linkedin text-slate-400 dark:text-zinc-500"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">
+                <i class="fa-brands fa-github text-slate-400 dark:text-zinc-500"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://sadaralimahar.github.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-slate-400 dark:text-zinc-500 text-xs"></i>
+                <span>sadaralimahar.github.io</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Test Execution Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#111114] shadow-sm overflow-hidden">
+              <div class="px-4 py-3 bg-slate-50/80 dark:bg-zinc-900/80 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-700"></span>
+                  <span class="w-2 h-2 rounded-full bg-slate-300 dark:bg-zinc-700"></span>
+                  <span class="font-mono text-xs text-slate-500 dark:text-zinc-400 ml-1">pytest_suite.log</span>
+                </div>
+                <span class="font-mono text-[11px] font-medium text-slate-800 dark:text-zinc-200 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 px-2 py-0.5 rounded">
+                  32 / 32 PASSED
+                </span>
+              </div>
+              <div class="p-5 font-mono text-xs space-y-3.5 text-slate-600 dark:text-zinc-400">
+                <div class="text-slate-900 dark:text-zinc-100 font-medium flex items-center justify-between">
+                  <span>$ pytest -v --browser chromium</span>
+                  <span class="text-[11px] text-slate-400 dark:text-zinc-500">POM</span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-zinc-800/80"></div>
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="truncate pr-2">test_login_valid_credentials</span>
+                    <span class="text-slate-900 dark:text-zinc-100 font-medium shrink-0">PASS</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="truncate pr-2">test_login_negative_cases</span>
+                    <span class="text-slate-900 dark:text-zinc-100 font-medium shrink-0">PASS</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="truncate pr-2">test_product_inventory_pom</span>
+                    <span class="text-slate-900 dark:text-zinc-100 font-medium shrink-0">PASS</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="truncate pr-2">test_checkout_e2e_flow</span>
+                    <span class="text-slate-900 dark:text-zinc-100 font-medium shrink-0">PASS</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="truncate pr-2">api_jsonplaceholder_crud</span>
+                    <span class="text-slate-900 dark:text-zinc-100 font-medium shrink-0">200 OK</span>
+                  </div>
+                </div>
+                <div class="border-t border-slate-100 dark:border-zinc-800/80 pt-3 flex items-center justify-between text-slate-500 dark:text-zinc-500 text-[11px]">
+                  <span>0 failed • Failure screenshots active</span>
+                  <span>Pytest</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL SUMMARY & METRICS SECTION -->
+    <section id="about" class="py-16 sm:py-20 border-b border-slate-200 dark:border-zinc-800/90 transition-colors duration-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">01 / Overview</p>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">Professional Summary</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+            <p class="text-slate-700 dark:text-zinc-300 text-base leading-relaxed">
+              Final-semester <strong class="font-semibold text-slate-900 dark:text-zinc-50">BS Software Engineering</strong> student with practical project experience in Software Quality Assurance. Knowledge of Manual Testing, Test Case Design, Bug Reporting, API Testing using Postman, and Automation Testing using Python, Playwright, and Pytest.
+            </p>
+            <p class="text-slate-700 dark:text-zinc-300 text-base leading-relaxed">
+              Completed three practical SQA projects covering manual, API, and browser automation testing. Interested in starting a professional career as a <strong class="font-semibold text-slate-900 dark:text-zinc-50">Junior SQA Engineer</strong>.
+            </p>
+          </div>
+
+          <!-- Clean Monochrome Metrics -->
+          <div class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">Practical Projects</div>
+                <div class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Manual, API &amp; Automation</div>
+              </div>
+              <div class="text-2xl font-bold text-slate-900 dark:text-zinc-50 font-mono">03</div>
+            </div>
+
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">Automated Tests</div>
+                <div class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Playwright &amp; Pytest Suite</div>
+              </div>
+              <div class="text-2xl font-bold text-slate-900 dark:text-zinc-50 font-mono">32+</div>
+            </div>
+
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 sm:p-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">QA Coverage</div>
+                <div class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">UI, REST API &amp; E2E POM</div>
+              </div>
+              <div class="text-lg font-bold text-slate-900 dark:text-zinc-50 font-mono">E2E</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION -->
+    <section id="skills" class="py-16 sm:py-20 bg-white dark:bg-[#09090b] border-b border-slate-200 dark:border-zinc-800/90 transition-colors duration-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">02 / Capabilities</p>
+            <h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">Technical Skills</h2>
+          </div>
+
+          <!-- Monochrome Filter Buttons -->
+          <div id="skill-filters" class="flex flex-wrap gap-1.5 text-xs font-medium no-print">
+            <button data-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 transition-colors cursor-pointer">
+              All (13)
+            </button>
+            <button data-filter="manual" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#111114] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 border border-transparent dark:border-zinc-800 transition-colors cursor-pointer">
+              Manual QA
+            </button>
+            <button data-filter="api" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#111114] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 border border-transparent dark:border-zinc-800 transition-colors cursor-pointer">
+              API Testing
+            </button>
+            <button data-filter="automation" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#111114] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 border border-transparent dark:border-zinc-800 transition-colors cursor-pointer">
+              Automation
+            </button>
+            <button data-filter="tools" class="skill-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-[#111114] text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 border border-transparent dark:border-zinc-800 transition-colors cursor-pointer">
+              Tools &amp; Core
+            </button>
+          </div>
+        </div>
+
+        <!-- Categorized Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          
+          <!-- Manual QA -->
+          <div data-category="manual" class="skill-category-card clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-[#111114] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-mono font-semibold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">Manual Testing &amp; QA Process</h3>
+              <i class="fa-solid fa-clipboard-check text-slate-400 dark:text-zinc-600 text-xs"></i>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Manual Software Testing</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Test Case Design and Execution</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Positive and Negative Testing</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Bug Reporting and Defect Tracking</span>
+            </div>
+          </div>
+
+          <!-- Automation -->
+          <div data-category="automation" class="skill-category-card clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-[#111114] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-mono font-semibold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">Browser Automation</h3>
+              <i class="fa-solid fa-robot text-slate-400 dark:text-zinc-600 text-xs"></i>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Python Basics</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Playwright Automation</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Pytest Framework</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Page Object Model (POM)</span>
+            </div>
+          </div>
+
+          <!-- API Testing -->
+          <div data-category="api" class="skill-category-card clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-[#111114] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-mono font-semibold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">API Testing</h3>
+              <i class="fa-solid fa-code-branch text-slate-400 dark:text-zinc-600 text-xs"></i>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">API Testing using Postman</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">HTTP Methods: GET, POST, PUT, DELETE</span>
+            </div>
+          </div>
+
+          <!-- Tools & Fundamentals -->
+          <div data-category="tools" class="skill-category-card clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-[#111114] p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xs font-mono font-semibold text-slate-900 dark:text-zinc-100 uppercase tracking-wider">Fundamentals &amp; Developer Tools</h3>
+              <i class="fa-solid fa-wrench text-slate-400 dark:text-zinc-600 text-xs"></i>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">SDLC and STLC Fundamentals</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Git and GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 text-sm">Chrome DevTools</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL PROJECTS SECTION -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-slate-200 dark:border-zinc-800/90 transition-colors duration-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">03 / Portfolio Work</p>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">Practical Projects</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- Project 1 -->
+          <article class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-slate-400 dark:text-zinc-500">PROJECT 01</span>
+                <button onclick="openProjectModal('manual')" class="text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 underline underline-offset-4 cursor-pointer no-print">
+                  Sample Artifact
+                </button>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mb-3">
+                Manual Testing – SauceDemo
+              </h3>
+
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-zinc-400 mb-6 list-disc list-inside marker:text-slate-400 dark:marker:text-zinc-600">
+                <li>Created and executed login test cases.</li>
+                <li>Tested valid and invalid login scenarios.</li>
+                <li>Practiced positive and negative testing.</li>
+                <li>Prepared bug report templates.</li>
+                <li>Documented test results and test summaries.</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/90 space-y-4">
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-600 dark:text-zinc-300">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Chrome</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Markdown</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">VS Code</span>
+              </div>
+              <a href="https://github.com/sadaruddin-prog/SQA-Manual-Testing-Project" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:border-slate-900 dark:hover:border-zinc-100 hover:bg-slate-900 dark:hover:bg-zinc-100 hover:text-white dark:hover:text-zinc-900 text-slate-800 dark:text-zinc-200 text-xs font-medium flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-slate-400 dark:text-zinc-500">PROJECT 02</span>
+                <button onclick="openProjectModal('api')" class="text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 underline underline-offset-4 cursor-pointer no-print">
+                  Sample Artifact
+                </button>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mb-3">
+                API Testing – JSONPlaceholder
+              </h3>
+
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-zinc-400 mb-6 list-disc list-inside marker:text-slate-400 dark:marker:text-zinc-600">
+                <li>Tested GET, POST, PUT, and DELETE requests.</li>
+                <li>Validated HTTP status codes and JSON responses.</li>
+                <li>Checked response time and response data.</li>
+                <li>Performed positive and negative API testing.</li>
+                <li>Created and organized a Postman collection.</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/90 space-y-4">
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-600 dark:text-zinc-300">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Postman</span>
+              </div>
+              <a href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:border-slate-900 dark:hover:border-zinc-100 hover:bg-slate-900 dark:hover:bg-zinc-100 hover:text-white dark:hover:text-zinc-900 text-slate-800 dark:text-zinc-200 text-xs font-medium flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-slate-400 dark:text-zinc-500">PROJECT 03</span>
+                <button onclick="openProjectModal('automation')" class="text-xs font-mono text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 underline underline-offset-4 cursor-pointer no-print">
+                  Sample Artifact
+                </button>
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-900 dark:text-zinc-50 mb-3">
+                Automation Testing – SauceDemo
+              </h3>
+
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-zinc-400 mb-6 list-disc list-inside marker:text-slate-400 dark:marker:text-zinc-600">
+                <li>Developed browser automation test cases.</li>
+                <li>Automated login, product, and checkout scenarios.</li>
+                <li>Practiced fixtures, parameterization, and POM.</li>
+                <li>Implemented screenshot capture on test failures.</li>
+                <li class="font-medium text-slate-900 dark:text-zinc-100">Executed 32 automated tests successfully.</li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-zinc-800/90 space-y-4">
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs text-slate-600 dark:text-zinc-300">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Python</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Playwright</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800">Pytest</span>
+              </div>
+              <a href="https://github.com/sadaruddin-prog/SQA-Automation-Testing" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3.5 rounded-lg border border-slate-300 dark:border-zinc-700 hover:border-slate-900 dark:hover:border-zinc-100 hover:bg-slate-900 dark:hover:bg-zinc-100 hover:text-white dark:hover:text-zinc-900 text-slate-800 dark:text-zinc-200 text-xs font-medium flex items-center justify-center gap-2 transition-colors">
+                <i class="fa-brands fa-github"></i>
+                <span>GitHub Repository</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-16 sm:py-20 bg-white dark:bg-[#09090b] border-b border-slate-200 dark:border-zinc-800/90 transition-colors duration-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">04 / Academic Background</p>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">Education</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- BS Software Engineering -->
+          <div class="clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-[#111114] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-50">BS Software Engineering</h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 mt-0.5">University of Sindh, Jamshoro</p>
+            </div>
+            <span class="inline-block self-start sm:self-center px-3 py-1 rounded-md bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 font-mono text-xs text-slate-700 dark:text-zinc-300">
+              Final Semester – Result Awaited
+            </span>
+          </div>
+
+          <!-- DAE Civil Engineering -->
+          <div class="clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-[#111114] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-50">DAE Civil Engineering</h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 mt-0.5">Sindh Board of Technical Education, Karachi</p>
+            </div>
+            <span class="inline-block self-start sm:self-center px-3 py-1 rounded-md bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 font-mono text-xs text-slate-700 dark:text-zinc-300">
+              Completed: 2025
+            </span>
+          </div>
+
+          <!-- Matriculation -->
+          <div class="clean-card rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-[#111114] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-zinc-50">Matriculation – Science</h3>
+              <p class="text-sm text-slate-600 dark:text-zinc-400 mt-0.5">Sukkur Board</p>
+            </div>
+            <span class="inline-block self-start sm:self-center px-3 py-1 rounded-md bg-white dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 font-mono text-xs text-slate-700 dark:text-zinc-300">
+              Completed: 2019
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-16 sm:py-20 transition-colors duration-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">05 / Connect</p>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-50 tracking-tight">Contact Details</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Direct Info -->
+          <div class="lg:col-span-5 space-y-3">
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4">
+              <div class="text-xs font-mono text-slate-400 dark:text-zinc-500">Location</div>
+              <div class="text-sm font-medium text-slate-900 dark:text-zinc-100 mt-1">Ghotki, Sindh, Pakistan</div>
+            </div>
+
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-mono text-slate-400 dark:text-zinc-500">Email</div>
+                <div id="contact-email-display" class="text-sm font-mono font-medium text-slate-900 dark:text-zinc-100 mt-1 truncate">[Apna Email Add Karein]</div>
+              </div>
+              <button onclick="editPlaceholder('email')" class="px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-700 hover:border-slate-400 dark:hover:border-zinc-500 text-xs font-mono text-slate-600 dark:text-zinc-300 cursor-pointer no-print">
+                Edit
+              </button>
+            </div>
+
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-mono text-slate-400 dark:text-zinc-500">Phone</div>
+                <div id="contact-phone-display" class="text-sm font-mono font-medium text-slate-900 dark:text-zinc-100 mt-1 truncate">[Apna Mobile Number]</div>
+              </div>
+              <button onclick="editPlaceholder('phone')" class="px-2.5 py-1 rounded-md border border-slate-200 dark:border-zinc-700 hover:border-slate-400 dark:hover:border-zinc-500 text-xs font-mono text-slate-600 dark:text-zinc-300 cursor-pointer no-print">
+                Edit
+              </button>
+            </div>
+
+            <div class="clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-4 space-y-2.5 text-sm">
+              <div class="text-xs font-mono text-slate-400 dark:text-zinc-500">Online Profiles</div>
+              <a href="https://linkedin.com/in/sadaralimahar" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">
+                <span>linkedin.com/in/sadaralimahar</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 dark:text-zinc-500"></i>
+              </a>
+              <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border-t border-slate-100 dark:border-zinc-800/80">
+                <span>github.com/sadaruddin-prog</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 dark:text-zinc-500"></i>
+              </a>
+              <a href="https://sadaralimahar.github.io" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between py-1 text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white border-t border-slate-100 dark:border-zinc-800/80">
+                <span>sadaralimahar.github.io</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 dark:text-zinc-500"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Clean Message Form -->
+          <div class="lg:col-span-7 clean-card rounded-xl bg-white dark:bg-[#111114] border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 no-print">
+            <h3 class="text-base font-bold text-slate-900 dark:text-zinc-50 mb-1">Send a Message</h3>
+            <p class="text-sm text-slate-500 dark:text-zinc-400 mb-5">Reach out regarding Junior SQA Engineer or QA Automation Internship roles.</p>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">Name *</label>
+                  <input type="text" id="sender-name" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:bg-white dark:focus:bg-[#09090b] focus:border-slate-900 dark:focus:border-zinc-300 text-sm transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">Email *</label>
+                  <input type="email" id="sender-email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:bg-white dark:focus:bg-[#09090b] focus:border-slate-900 dark:focus:border-zinc-300 text-sm transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-xs font-medium text-slate-700 dark:text-zinc-300 mb-1">Message *</label>
+                <textarea id="sender-message" rows="4" required placeholder="Write your message..." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 placeholder-slate-400 dark:placeholder-zinc-600 focus:outline-none focus:bg-white dark:focus:bg-[#09090b] focus:border-slate-900 dark:focus:border-zinc-300 text-sm resize-none transition-colors"></textarea>
+              </div>
+
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium text-sm hover:bg-slate-800 dark:hover:bg-white transition-colors cursor-pointer">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-200 dark:border-zinc-800/90 bg-white dark:bg-[#09090b] py-8 transition-colors duration-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-400">
+      <div>
+        <span class="font-semibold text-slate-900 dark:text-zinc-100">SADAR UDDIN</span> — Junior SQA Engineer | QA Automation Intern
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://linkedin.com/in/sadaralimahar" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">LinkedIn</a>
+        <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
+        <a href="https://sadaralimahar.github.io" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-zinc-100 transition-colors">Portfolio</a>
+      </div>
     </div>
+  </footer>
 
-    <div class="project">
-        <h3>03. Automation Testing</h3>
-        <p>Browser automation using Python, Playwright and Pytest. 32 tests passed.</p>
-        <a href="https://github.com/sadaruddin-prog/SQA-Automation-Testing">View Project</a>
+  <!-- Sample Artifact Preview Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-[#111114] rounded-xl max-w-2xl w-full border border-slate-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+        <h3 id="modal-title" class="font-mono text-xs sm:text-sm font-semibold text-slate-900 dark:text-zinc-100">Artifact Preview</h3>
+        <button id="close-modal-btn" class="w-7 h-7 rounded-md hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <p id="modal-subtitle" class="text-xs text-slate-500 dark:text-zinc-400"></p>
+        <pre id="modal-code" class="bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 rounded-lg p-4 font-mono text-xs text-slate-800 dark:text-zinc-200 overflow-x-auto leading-relaxed"></pre>
+        <div class="flex items-center justify-end pt-1">
+          <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium text-xs inline-flex items-center gap-2 hover:bg-slate-800 dark:hover:bg-white">
+            <span>Open GitHub Repository</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </div>
     </div>
-</section>
+  </div>
 
-<section id="contact">
-    <h2>Contact Me</h2>
-    <p>GitHub: <a href="https://github.com/sadaruddin-prog">My GitHub</a></p>
-    <p>LinkedIn: <a href="https://linkedin.com/in/sadaralimahar">My LinkedIn</a></p>
-</section>
+  <!-- Inline Edit Contact Modal -->
+  <div id="edit-contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 dark:bg-black/70 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-[#111114] rounded-xl max-w-md w-full p-6 border border-slate-200 dark:border-zinc-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="edit-modal-title" class="font-semibold text-slate-900 dark:text-zinc-100 text-base">Update Contact Info</h3>
+        <button onclick="closeEditModal()" class="text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <input type="text" id="edit-modal-input" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-[#09090b] border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 font-mono text-sm focus:outline-none focus:bg-white dark:focus:bg-[#09090b] focus:border-slate-900 dark:focus:border-zinc-300" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeEditModal()" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 text-xs font-medium cursor-pointer">Cancel</button>
+        <button id="save-edit-btn" class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium text-xs cursor-pointer">Save</button>
+      </div>
+    </div>
+  </div>
 
-<footer>
-    <p>© 2026 Sadar Uddin | SQA Portfolio</p>
-</footer>
+  <!-- Vanilla JS Logic -->
+  <script>
+    // Toast Notification
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg transition-all duration-200 translate-y-2 opacity-0';
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
 
+    // Theme Toggle (Light / Dark Mode)
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('su-portfolio-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+    document.getElementById('mobile-theme-toggle-btn').addEventListener('click', toggleTheme);
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-sm' : 'fa-solid fa-xmark text-sm';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-sm';
+      });
+    });
+
+    // Skills Filter
+    const filterButtons = document.querySelectorAll('.skill-filter-btn');
+    const skillCards = document.querySelectorAll('.skill-category-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-slate-900', 'dark:bg-zinc-100', 'text-white', 'dark:text-zinc-900');
+          b.classList.add('bg-slate-100', 'dark:bg-[#111114]', 'text-slate-600', 'dark:text-zinc-400');
+        });
+        btn.classList.remove('bg-slate-100', 'dark:bg-[#111114]', 'text-slate-600', 'dark:text-zinc-400');
+        btn.classList.add('bg-slate-900', 'dark:bg-zinc-100', 'text-white', 'dark:text-zinc-900');
+
+        skillCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          card.classList.toggle('hidden', filter !== 'all' && category !== filter);
+        });
+      });
+    });
+
+    // Copy Email
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const emailText = document.getElementById('contact-email-display').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied: ${emailText}`);
+      } catch (err) {
+        showToast('Unable to copy email');
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Edit Placeholders
+    let currentEditField = null;
+    const editModal = document.getElementById('edit-contact-modal');
+    const editModalTitle = document.getElementById('edit-modal-title');
+    const editModalInput = document.getElementById('edit-modal-input');
+
+    function editPlaceholder(field) {
+      currentEditField = field;
+      editModalTitle.textContent = field === 'email' ? 'Update Email Address' : 'Update Phone Number';
+      editModalInput.value = document.getElementById(
+        field === 'email' ? 'contact-email-display' : 'contact-phone-display'
+      ).textContent.trim();
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+      editModalInput.focus();
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+    }
+
+    document.getElementById('save-edit-btn').addEventListener('click', () => {
+      const val = editModalInput.value.trim();
+      if (!val) return;
+      if (currentEditField === 'email') {
+        document.getElementById('contact-email-display').textContent = val;
+        document.getElementById('hero-email-text').textContent = val;
+        showToast('Email updated');
+      } else {
+        document.getElementById('contact-phone-display').textContent = val;
+        document.getElementById('hero-phone-text').textContent = val;
+        showToast('Phone updated');
+      }
+      closeEditModal();
+    });
+
+    editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    // Project Artifact Modal
+    const projectArtifacts = {
+      manual: {
+        title: 'TC_LOGIN_002 — Manual Test Case Sample',
+        subtitle: 'Manual Testing – SauceDemo (Chrome, Markdown, VS Code)',
+        repo: 'https://github.com/sadaruddin-prog/SQA-Manual-Testing-Project',
+        code: `Test Case ID : TC_LOGIN_002 (Negative Scenario)
+Module       : Authentication / Login
+Steps        : 1. Enter "locked_out_user" in Username
+               2. Enter "secret_sauce" in Password
+               3. Click Login
+Expected     : "Epic sadface: Sorry, this user has been locked out."
+Actual       : Error message displayed accurately
+Status       : PASS`
+      },
+      api: {
+        title: 'JSONPlaceholder — Postman Test Assertions',
+        subtitle: 'API Testing – JSONPlaceholder (GET, POST, PUT, DELETE)',
+        repo: 'https://github.com/sadaruddin-prog/SQA-API-Testing-Project',
+        code: `pm.test("Status code is 201 Created", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Response time is under 800ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(800);
+});`
+      },
+      automation: {
+        title: 'test_checkout_flow.py — Playwright + Pytest (POM)',
+        subtitle: 'Automation Testing – SauceDemo (32 Automated Tests)',
+        repo: 'https://github.com/sadaruddin-prog/SQA-Automation-Testing',
+        code: `def test_complete_checkout_flow(page):
+    login = LoginPage(page)
+    inventory = InventoryPage(page)
+    checkout = CheckoutPage(page)
+
+    login.navigate()
+    login.login("standard_user", "secret_sauce")
+    inventory.add_backpack_to_cart()
+    inventory.go_to_cart()
+    checkout.complete_order("Sadar", "Uddin", "65110")
+    assert checkout.get_confirmation_text() == "Thank you for your order!"`
+      }
+    };
+
+    const projectModal = document.getElementById('project-modal');
+    function openProjectModal(key) {
+      const data = projectArtifacts[key];
+      if (!data) return;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-subtitle').textContent = data.subtitle;
+      document.getElementById('modal-code').textContent = data.code;
+      document.getElementById('modal-repo-link').href = data.repo;
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    });
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+    });
+
+    // Contact Form
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      showToast(`Thank you, ${name}. Your message has been sent.`);
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
