@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sadaruddin-prog.github.io/Sadaruddin-SQA-Portfolio/sitemap.xml
