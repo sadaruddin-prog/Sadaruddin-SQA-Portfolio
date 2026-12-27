@@ -31,7 +31,7 @@ a {
   text-decoration: none;
 }
 
-/* HERO */
+/* HERO SECTION */
 
 .hero {
   position: relative;
@@ -49,8 +49,8 @@ a {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(110, 20, 15, .30),
-    rgba(0, 0, 0, .04)
+    rgba(110, 20, 15, .25),
+    rgba(0, 0, 0, .05)
   );
 }
 
@@ -96,6 +96,8 @@ a {
   font-weight: 700;
 }
 
+/* HERO IMAGE AREA */
+
 .hero-inner {
   position: relative;
   min-height: 672px;
@@ -103,21 +105,24 @@ a {
   overflow: hidden;
 }
 
-/* COMPLETE PHOTO - NO ZOOM */
+/* IMAGE - REDUCED SIZE */
 
 .hero-person {
   position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
+  inset: 0;
   max-width: none;
   object-fit: contain;
   object-position: center bottom;
-  transform: none;
+  transform: scale(0.65);
+  transform-origin: center bottom;
   z-index: 2;
   display: block;
   pointer-events: none;
 }
+
+/* HERO CONTENT */
 
 .hero-content {
   position: relative;
@@ -189,7 +194,7 @@ a {
   letter-spacing: 1px;
 }
 
-/* ABOUT */
+/* GENERAL SECTIONS */
 
 section {
   padding: 115px 7%;
@@ -215,6 +220,8 @@ section {
 .muted {
   color: var(--gray);
 }
+
+/* ABOUT */
 
 .about-grid {
   display: grid;
@@ -448,6 +455,7 @@ footer a:hover {
   }
 
   .hero-person {
+    transform: scale(0.65);
     object-fit: contain;
     object-position: center bottom;
   }
@@ -497,7 +505,7 @@ footer a:hover {
   }
 }
 
-/* MOBILE */
+/* SMALL MOBILE */
 
 @media (max-width: 480px) {
   .hero-title {
