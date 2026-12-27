@@ -1,401 +1,786 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d19">
-<meta name="description" content="Sadar Uddin - Junior SQA Engineer, Manual Tester and QA Automation Intern.">
-<title>Sadar Uddin | SQA Engineer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta name="theme-color" content="#ffffff">
 
-<style>
-:root {
- --bg:#080d19;
- --card:#101a2c;
- --primary:#8b5cf6;
- --secondary:#22d3ee;
- --text:#f1f5f9;
- --muted:#94a3b8;
- --border:rgba(255,255,255,.09);
-}
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{
- background:var(--bg);color:var(--text);
- font-family:Inter,sans-serif;overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-.container{width:min(1120px,90%);margin:auto}
-nav{
- position:fixed;top:0;width:100%;z-index:100;
- background:rgba(8,13,25,.85);backdrop-filter:blur(18px);
- border-bottom:1px solid var(--border);
-}
-.nav-inner{
- height:75px;display:flex;align-items:center;
- justify-content:space-between;
-}
-.logo{font:700 25px 'Space Grotesk';color:white}
-.logo span{color:var(--secondary)}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{color:var(--muted);font-size:13px;transition:.3s}
-.nav-links a:hover{color:var(--secondary)}
-.menu{display:none;color:white;font-size:23px;cursor:pointer}
-.hero{
- min-height:100vh;display:flex;align-items:center;
- position:relative;padding:120px 0 70px;
-}
-.glow{
- position:absolute;width:400px;height:400px;
- background:var(--primary);filter:blur(170px);
- opacity:.2;right:-100px;top:20%;
- pointer-events:none;
-}
-.hero-grid{
- display:grid;grid-template-columns:1.3fr .7fr;
- align-items:center;gap:55px;
-}
-.tag{
- display:inline-block;border:1px solid rgba(34,211,238,.3);
- color:var(--secondary);padding:10px 16px;
- border-radius:30px;font-size:12px;margin-bottom:25px;
- background:rgba(34,211,238,.05);
-}
-.hero h1{
- font:700 clamp(40px,6vw,70px)/1.12 'Space Grotesk';
- letter-spacing:-3px;margin-bottom:20px;
-}
-.gradient{
- background:linear-gradient(90deg,#a78bfa,#22d3ee);
- -webkit-background-clip:text;background-clip:text;
- color:transparent;
-}
-.hero p{color:var(--muted);line-height:1.9;font-size:15px;max-width:590px}
-.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{
- padding:14px 22px;border-radius:9px;font-size:13px;
- font-weight:700;display:inline-flex;gap:9px;
- align-items:center;transition:.3s;
-}
-.btn-primary{background:linear-gradient(110deg,#7c3aed,#0891b2);color:white}
-.btn-outline{border:1px solid var(--border);color:white}
-.btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #8b5cf633}
-.profile{
- width:280px;height:280px;border-radius:50%;
- margin:auto;display:grid;place-items:center;
- background:linear-gradient(135deg,#8b5cf6,#22d3ee);
- padding:3px;box-shadow:0 0 80px #8b5cf633;
-}
-.profile-inner{
- background:#101a2c;width:100%;height:100%;
- border-radius:50%;display:grid;place-items:center;
- font-size:95px;color:#a78bfa;
-}
-.socials{display:flex;gap:18px;margin-top:28px}
-.socials a{color:var(--muted);font-size:20px;transition:.3s}
-.socials a:hover{color:var(--secondary)}
-section{padding:95px 0}
-.section-heading{text-align:center;margin-bottom:55px}
-.section-heading span{color:var(--secondary);font-size:12px;letter-spacing:3px;font-weight:700}
-.section-heading h2{
- font:700 clamp(30px,4vw,43px) 'Space Grotesk';margin-top:12px
-}
-.section-heading p{color:var(--muted);margin-top:13px;font-size:14px}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.panel{
- background:var(--card);border:1px solid var(--border);
- padding:30px;border-radius:16px;transition:.3s;
-}
-.panel:hover{border-color:#8b5cf677;transform:translateY(-4px)}
-.panel h3{font:600 22px 'Space Grotesk';margin-bottom:18px}
-.panel p{font-size:14px;color:var(--muted);line-height:1.9}
-.info{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
-.info span{color:var(--muted)}
-.skills-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:18px
-}
-.skill-card{
- background:var(--card);padding:25px;border:1px solid var(--border);
- border-radius:14px;transition:.3s
-}
-.skill-card:hover{transform:translateY(-6px);border-color:var(--secondary)}
-.skill-card i{font-size:27px;color:var(--secondary);margin-bottom:17px}
-.skill-card h3{font:600 17px 'Space Grotesk';margin-bottom:10px}
-.skill-card p{font-size:13px;color:var(--muted);line-height:1.7}
-.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.project{
- background:var(--card);border:1px solid var(--border);
- border-radius:15px;padding:28px;transition:.3s
-}
-.project:hover{transform:translateY(-6px);border-color:#8b5cf6}
-.project-icon{
- width:50px;height:50px;border-radius:12px;
- display:grid;place-items:center;background:#8b5cf622;
- color:#a78bfa;font-size:22px;margin-bottom:22px
-}
-.project h3{font:600 20px 'Space Grotesk';margin-bottom:12px}
-.project p{color:var(--muted);font-size:13px;line-height:1.8}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.tags span{
- background:#8b5cf61b;color:#c4b5fd;
- padding:7px 11px;border-radius:5px;font-size:11px
-}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:20px;margin-top:30px
-}
-.stat{text-align:center;padding:25px;background:var(--card);border-radius:12px;border:1px solid var(--border)}
-.stat h3{font:700 34px 'Space Grotesk';color:var(--secondary)}
-.stat p{font-size:12px;color:var(--muted);margin-top:7px}
-.education{max-width:750px;margin:auto}
-.edu-item{border-left:2px solid var(--primary);padding:5px 0 30px 28px;position:relative}
-.edu-item:before{
- content:"";position:absolute;left:-7px;top:8px;
- width:12px;height:12px;border-radius:50%;background:var(--secondary)
-}
-.edu-item h3{font:600 18px 'Space Grotesk'}
-.edu-item p{color:var(--muted);font-size:13px;margin-top:9px;line-height:1.7}
-.contact-box{
- max-width:750px;margin:auto;text-align:center;
- background:linear-gradient(135deg,#17152f,#102433);
- padding:50px 30px;border:1px solid var(--border);border-radius:20px
-}
-.contact-box h2{font:700 35px 'Space Grotesk';margin-bottom:15px}
-.contact-box p{color:var(--muted);line-height:1.8;font-size:14px}
-footer{padding:28px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px}
-.reveal{opacity:0;transform:translateY(25px);transition:all .7s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-@media(max-width:800px){
- .hero-grid,.about-grid{grid-template-columns:1fr}
- .hero{text-align:center}
- .hero p{margin:auto}
- .buttons,.socials{justify-content:center}
- .profile{width:220px;height:220px;grid-row:1}
- .nav-links{
- display:none;position:absolute;top:75px;left:0;width:100%;
- background:#101a2c;padding:25px;flex-direction:column;text-align:center
- }
- .nav-links.active{display:flex}
- .menu{display:block}
- .skills-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
- .skills-grid,.project-grid,.stats{grid-template-columns:1fr}
- .hero h1{letter-spacing:-1.5px}
- section{padding:70px 0}
-}
-</style>
+    <meta name="description" content="Sadar Uddin - Junior SQA Engineer specializing in Manual Testing, API Testing, Playwright, Python and Pytest.">
+
+    <meta name="keywords" content="Sadar Uddin, SQA Engineer, Software Testing, QA Automation, Manual Testing, API Testing, Playwright, Python">
+
+    <meta name="author" content="Sadar Uddin">
+
+    <title>Sadar Uddin | Junior SQA Engineer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
+<!-- ================= NAVBAR ================= -->
+
 <nav>
- <div class="container nav-inner">
-  <a href="#" class="logo">SADAR<span>.</span></a>
-  <ul class="nav-links" id="navLinks">
-   <li><a href="#home">Home</a></li>
-   <li><a href="#about">About</a></li>
-   <li><a href="#skills">Skills</a></li>
-   <li><a href="#projects">Projects</a></li>
-   <li><a href="#education">Education</a></li>
-   <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="menu" id="menu"><i class="fas fa-bars"></i></div>
- </div>
+    <div class="container nav-inner">
+
+        <a href="#home" class="logo">
+            SADAR<span>.</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#about">About</a></li>
+
+            <li><a href="#skills">Skills</a></li>
+
+            <li><a href="#projects">Projects</a></li>
+
+            <li><a href="#education">Education</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+
+        <div class="menu" id="menu" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </div>
+
+    </div>
 </nav>
 
+
+<!-- ================= HERO SECTION ================= -->
+
 <header class="hero" id="home">
- <div class="glow"></div>
- <div class="container hero-grid">
-  <div class="reveal">
-   <div class="tag"><i class="fas fa-circle-check"></i> AVAILABLE FOR SQA OPPORTUNITIES</div>
-   <h1>Hi, I'm <span class="gradient">Sadar Uddin</span></h1>
-   <h2 style="font-size:21px;margin-bottom:17px">Junior SQA Engineer</h2>
-   <p>
-    Passionate Software Quality Assurance enthusiast focused on
-    Manual Testing, API Testing and Test Automation.
-    I enjoy finding bugs, improving software quality and delivering
-    reliable user experiences.
-   </p>
-   <div class="buttons">
-    <a href="#projects" class="btn btn-primary">Explore My Work <i class="fas fa-arrow-right"></i></a>
-    <a href="#contact" class="btn btn-outline">Contact Me</a>
-   </div>
-   <div class="socials">
-    <a href="https://github.com/sadaruddin-prog" target="_blank"><i class="fab fa-github"></i></a>
-    <a href="https://linkedin.com/in/sadaralimahar" target="_blank"><i class="fab fa-linkedin"></i></a>
-    <a href="mailto:sadaralimahar78@gmail.com"><i class="fas fa-envelope"></i></a>
-   </div>
-  </div>
-  <div class="profile reveal">
-   <div class="profile-inner"><i class="fas fa-user-tie"></i></div>
-  </div>
- </div>
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <div class="tag">
+                <i class="fas fa-circle-check"></i>
+                OPEN TO SQA OPPORTUNITIES
+            </div>
+
+            <h1>
+                Hello, I'm
+                <span class="gradient">Sadar Uddin</span>
+            </h1>
+
+            <h2>
+                Junior Software Quality Assurance Engineer
+            </h2>
+
+            <p>
+                I am a Software Engineering student passionate about
+                Software Quality Assurance, Manual Testing, API Testing
+                and Test Automation.
+
+                I enjoy identifying software defects, validating application
+                functionality and improving overall software quality.
+
+                My goal is to build reliable, user-friendly and high-quality
+                software products.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i>
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-envelope"></i>
+                    Contact Me
+                </a>
+
+            </div>
+
+            <div class="socials">
+
+                <a href="https://github.com/sadaruddin-prog"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="GitHub">
+
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+                <a href="https://linkedin.com/in/sadaralimahar"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="LinkedIn">
+
+                    <i class="fab fa-linkedin"></i>
+
+                </a>
+
+                <a href="mailto:sadaralimahar78@gmail.com"
+                   aria-label="Email">
+
+                    <i class="fas fa-envelope"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE AREA -->
+
+        <div class="profile">
+
+            <div class="profile-inner">
+
+                <i class="fas fa-user-tie"></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </header>
 
+
+<!-- ================= ABOUT SECTION ================= -->
+
 <section id="about">
- <div class="container">
-  <div class="section-heading reveal">
-   <span>DISCOVER MY JOURNEY</span>
-   <h2>About Me</h2>
-   <p>Quality is not an act, it is a habit.</p>
-  </div>
-  <div class="about-grid">
-   <div class="panel reveal">
-    <h3>Who I Am</h3>
-    <p>
-     I'm Sadar Uddin, a Software Engineering student at the University
-     of Sindh, Jamshoro, Pakistan. I am building my career in Software
-     Quality Assurance. My interests include testing web applications,
-     identifying defects, writing test cases and learning automation.
-     My goal is to grow as a professional QA Engineer.
-    </p>
-   </div>
-   <div class="panel reveal">
-    <h3>Personal Information</h3>
-    <div class="info"><span>Name</span><b>Sadar Uddin</b></div>
-    <div class="info"><span>Profession</span><b>Junior SQA Engineer</b></div>
-    <div class="info"><span>Education</span><b>BS Software Engineering</b></div>
-    <div class="info"><span>University</span><b>University of Sindh</b></div>
-    <div class="info"><span>Location</span><b>Pakistan</b></div>
-    <div class="info"><span>Availability</span><b style="color:#4ade80">Open to Opportunities</b></div>
-   </div>
-  </div>
- </div>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>INTRODUCTION</span>
+
+            <h2>About Me</h2>
+
+            <p>
+                Getting to know my professional journey and interests.
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+            <div class="panel">
+
+                <h3>Who I Am</h3>
+
+                <p>
+                    My name is Sadar Uddin, and I am pursuing a
+                    Bachelor's degree in Software Engineering at
+                    the University of Sindh, Jamshoro.
+
+                    I am focused on developing my skills in Software
+                    Quality Assurance and Software Testing.
+
+                    I have practical experience through personal testing
+                    projects involving test case development, bug
+                    reporting, API validation and browser automation.
+
+                    I continuously work on improving my technical
+                    knowledge and practical testing abilities.
+                </p>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Professional Details</h3>
+
+                <div class="info">
+                    <span>Full Name</span>
+                    <b>Sadar Uddin</b>
+                </div>
+
+                <div class="info">
+                    <span>Professional Role</span>
+                    <b>Junior SQA Engineer</b>
+                </div>
+
+                <div class="info">
+                    <span>Education</span>
+                    <b>BS Software Engineering</b>
+                </div>
+
+                <div class="info">
+                    <span>University</span>
+                    <b>University of Sindh</b>
+                </div>
+
+                <div class="info">
+                    <span>Location</span>
+                    <b>Sindh, Pakistan</b>
+                </div>
+
+                <div class="info">
+                    <span>Work Preference</span>
+                    <b>Remote / On-site</b>
+                </div>
+
+                <div class="info">
+                    <span>Availability</span>
+                    <b>Open to Opportunities</b>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- ================= SKILLS SECTION ================= -->
 
 <section id="skills">
- <div class="container">
-  <div class="section-heading reveal">
-   <span>WHAT I CAN DO</span>
-   <h2>Technical Skills</h2>
-   <p>Tools and technologies I use for software testing.</p>
-  </div>
-  <div class="skills-grid">
-   <div class="skill-card reveal"><i class="fas fa-bug"></i><h3>Manual Testing</h3><p>Test cases, test scenarios, functional, regression, smoke and exploratory testing.</p></div>
-   <div class="skill-card reveal"><i class="fas fa-code"></i><h3>Automation Testing</h3><p>Browser automation, Playwright, Python and Pytest fundamentals.</p></div>
-   <div class="skill-card reveal"><i class="fas fa-cloud"></i><h3>API Testing</h3><p>REST API testing, HTTP methods, status codes and JSON validation using Postman.</p></div>
-   <div class="skill-card reveal"><i class="fab fa-python"></i><h3>Python & Pytest</h3><p>Test scripts, assertions, fixtures and parametrized testing.</p></div>
-   <div class="skill-card reveal"><i class="fas fa-list-check"></i><h3>Bug Tracking</h3><p>Bug reporting, severity, priority, Jira and defect lifecycle.</p></div>
-   <div class="skill-card reveal"><i class="fab fa-github"></i><h3>Git & GitHub</h3><p>Version control, repositories, project documentation and collaboration.</p></div>
-  </div>
- </div>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>TECHNICAL EXPERTISE</span>
+
+            <h2>My Technical Skills</h2>
+
+            <p>
+                Tools and technologies used in my software testing practice.
+            </p>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+
+            <div class="skill-card">
+
+                <i class="fas fa-bug"></i>
+
+                <h3>Manual Testing</h3>
+
+                <p>
+                    Functional Testing, Regression Testing, Smoke Testing,
+                    Sanity Testing, Exploratory Testing and Test Cases.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <i class="fas fa-robot"></i>
+
+                <h3>Automation Testing</h3>
+
+                <p>
+                    Browser automation, Playwright, automated test
+                    execution and test validation.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <i class="fas fa-cloud"></i>
+
+                <h3>API Testing</h3>
+
+                <p>
+                    REST APIs, HTTP Methods, Status Codes,
+                    JSON Response Validation and Postman.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <i class="fab fa-python"></i>
+
+                <h3>Python & Pytest</h3>
+
+                <p>
+                    Python fundamentals, test scripts, assertions,
+                    fixtures and parametrized testing.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <i class="fas fa-list-check"></i>
+
+                <h3>Jira & Bug Tracking</h3>
+
+                <p>
+                    Bug Reporting, Defect Lifecycle, Severity,
+                    Priority and Issue Tracking.
+                </p>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <i class="fab fa-github"></i>
+
+                <h3>Git & GitHub</h3>
+
+                <p>
+                    Version Control, Repository Management,
+                    Project Documentation and Collaboration.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- ================= PROJECTS SECTION ================= -->
 
 <section id="projects">
- <div class="container">
-  <div class="section-heading reveal">
-   <span>MY WORK</span>
-   <h2>Featured Projects</h2>
-   <p>Practical software testing projects and learning experience.</p>
-  </div>
-  <div class="project-grid">
-   <div class="project reveal">
-    <div class="project-icon"><i class="fas fa-cart-shopping"></i></div>
-    <h3>SauceDemo Automation</h3>
-    <p>Automated web application testing using Python, Playwright and Pytest. Includes login, products and checkout test scenarios.</p>
-    <div class="tags"><span>Python</span><span>Playwright</span><span>Pytest</span><span>POM</span></div>
-    <p style="margin-top:17px;color:#4ade80"><i class="fas fa-check-circle"></i> 32 Tests Passed / 0 Failed</p>
-    <a href="https://github.com/sadaruddin-prog/SQA-Automation-Testing" target="_blank" style="display:inline-block;margin-top:18px;color:#22d3ee;font-size:13px">View Project →</a>
-   </div>
-   <div class="project reveal">
-    <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-    <h3>API Testing Project</h3>
-    <p>REST API testing using Postman. Tested different endpoints, response codes, request methods and JSON responses.</p>
-    <div class="tags"><span>Postman</span><span>REST API</span><span>JSON</span><span>HTTP</span></div>
-    <a href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project" target="_blank" style="display:inline-block;margin-top:18px;color:#22d3ee;font-size:13px">View Project →</a>
-   </div>
-   <div class="project reveal">
-    <div class="project-icon"><i class="fas fa-file-circle-check"></i></div>
-    <h3>Manual Testing Project</h3>
-    <p>Created test scenarios, test cases and documented defects for web application quality validation.</p>
-    <div class="tags"><span>Manual QA</span><span>Test Cases</span><span>Bug Reports</span></div>
-   </div>
-   <div class="project reveal">
-    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
-    <h3>QA Learning & Practice</h3>
-    <p>Hands-on practice with functional testing, regression testing, sanity testing, Jira and defect reporting.</p>
-    <div class="tags"><span>Jira</span><span>Regression</span><span>Functional Testing</span></div>
-   </div>
-  </div>
- </div>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>PORTFOLIO</span>
+
+            <h2>Featured Projects</h2>
+
+            <p>
+                Practical projects demonstrating my software testing skills.
+            </p>
+
+        </div>
+
+
+        <div class="project-grid">
+
+
+            <!-- PROJECT 1 -->
+
+            <article class="project">
+
+                <div class="project-icon">
+
+                    <i class="fas fa-cart-shopping"></i>
+
+                </div>
+
+                <h3>SauceDemo Automation Testing</h3>
+
+                <p>
+                    An automated web application testing project
+                    developed using Python, Playwright and Pytest.
+
+                    Includes login validation, product testing,
+                    checkout scenarios and Page Object Model structure.
+                </p>
+
+                <div class="tags">
+
+                    <span>Python</span>
+                    <span>Playwright</span>
+                    <span>Pytest</span>
+                    <span>POM</span>
+
+                </div>
+
+                <p style="margin-top:18px;color:#16865b;font-weight:700;">
+
+                    <i class="fas fa-check-circle"></i>
+                    32 Passed / 0 Failed
+
+                </p>
+
+                <a href="https://github.com/sadaruddin-prog/SQA-Automation-Testing"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View GitHub Project
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </article>
+
+
+            <!-- PROJECT 2 -->
+
+            <article class="project">
+
+                <div class="project-icon">
+
+                    <i class="fas fa-network-wired"></i>
+
+                </div>
+
+                <h3>REST API Testing Project</h3>
+
+                <p>
+                    API testing project using Postman and JSONPlaceholder.
+                    Validated API endpoints, HTTP methods, response status
+                    codes and JSON response structures.
+                </p>
+
+                <div class="tags">
+
+                    <span>Postman</span>
+                    <span>REST API</span>
+                    <span>JSON</span>
+                    <span>HTTP</span>
+
+                </div>
+
+                <a href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    View GitHub Project
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </article>
+
+
+            <!-- PROJECT 3 -->
+
+            <article class="project">
+
+                <div class="project-icon">
+
+                    <i class="fas fa-file-circle-check"></i>
+
+                </div>
+
+                <h3>Manual Testing Project</h3>
+
+                <p>
+                    Manual testing practice focused on web application
+                    functionality, test scenarios, test case development,
+                    defect identification and bug reporting.
+                </p>
+
+                <div class="tags">
+
+                    <span>Manual Testing</span>
+                    <span>Test Cases</span>
+                    <span>Bug Reports</span>
+                    <span>QA</span>
+
+                </div>
+
+                <a href="https://github.com/sadaruddin-prog"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Explore GitHub
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </article>
+
+
+            <!-- PROJECT 4 -->
+
+            <article class="project">
+
+                <div class="project-icon">
+
+                    <i class="fas fa-shield-halved"></i>
+
+                </div>
+
+                <h3>Software QA Practice</h3>
+
+                <p>
+                    Practical testing exercises involving functional,
+                    regression, smoke and sanity testing, along with
+                    defect documentation and Jira issue tracking.
+                </p>
+
+                <div class="tags">
+
+                    <span>Jira</span>
+                    <span>Regression</span>
+                    <span>Functional QA</span>
+
+                </div>
+
+                <a href="https://github.com/sadaruddin-prog"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Explore GitHub
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+
+                </a>
+
+            </article>
+
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- ================= EDUCATION SECTION ================= -->
 
 <section id="education">
- <div class="container">
-  <div class="section-heading reveal">
-   <span>MY BACKGROUND</span>
-   <h2>Education</h2>
-   <p>Academic journey and professional development.</p>
-  </div>
-  <div class="education">
-   <div class="edu-item reveal">
-    <h3>BS Software Engineering</h3>
-    <p>University of Sindh, Jamshoro, Pakistan<br>Undergraduate Program</p>
-   </div>
-   <div class="edu-item reveal">
-    <h3>Diploma of Associate Engineering (DAE)</h3>
-    <p>Civil Engineering<br>Polytechnic Institute of Ghotki</p>
-   </div>
-   <div class="edu-item reveal">
-    <h3>Secondary School Certificate</h3>
-    <p>Science Group<br>Sukkur Board</p>
-   </div>
-  </div>
- </div>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>ACADEMIC BACKGROUND</span>
+
+            <h2>Education</h2>
+
+            <p>
+                My academic qualifications and educational journey.
+            </p>
+
+        </div>
+
+
+        <div class="education">
+
+
+            <div class="edu-item">
+
+                <h3>
+                    Bachelor of Science in Software Engineering
+                </h3>
+
+                <p>
+                    University of Sindh, Jamshoro, Pakistan
+                    <br>
+                    Undergraduate Degree
+                </p>
+
+            </div>
+
+
+            <div class="edu-item">
+
+                <h3>
+                    Diploma of Associate Engineering (DAE)
+                </h3>
+
+                <p>
+                    Civil Engineering
+                    <br>
+                    Polytechnic Institute of Ghotki
+                </p>
+
+            </div>
+
+
+            <div class="edu-item">
+
+                <h3>
+                    Secondary School Certificate
+                </h3>
+
+                <p>
+                    Science Group
+                    <br>
+                    Board of Intermediate and Secondary Education Sukkur
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
 </section>
+
+
+<!-- ================= CONTACT SECTION ================= -->
 
 <section id="contact">
- <div class="container">
-  <div class="contact-box reveal">
-   <span style="color:#22d3ee;font-size:12px;letter-spacing:3px">LET'S CONNECT</span>
-   <h2>Let's Work Together</h2>
-   <p>
-    Looking for a motivated Junior SQA Engineer or QA Automation Intern?
-    I'm open to internships, remote opportunities and professional collaborations.
-   </p>
-   <div class="buttons" style="justify-content:center">
-    <a href="mailto:sadaralimahar78@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i> Email Me</a>
-    <a href="https://linkedin.com/in/sadaralimahar" target="_blank" class="btn btn-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
-   </div>
-  </div>
- </div>
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <span>GET IN TOUCH</span>
+
+            <h2>Let's Connect Professionally</h2>
+
+            <p>
+                I am interested in Junior SQA Engineer opportunities,
+                QA internships, remote positions and professional
+                collaborations.
+
+                Feel free to contact me to discuss software testing
+                opportunities and projects.
+            </p>
+
+
+            <div class="buttons" style="justify-content:center;">
+
+                <a href="mailto:sadaralimahar78@gmail.com"
+                   class="btn btn-primary">
+
+                    <i class="fas fa-envelope"></i>
+                    Send Me an Email
+
+                </a>
+
+
+                <a href="https://linkedin.com/in/sadaralimahar"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-outline">
+
+                    <i class="fab fa-linkedin"></i>
+                    Connect on LinkedIn
+
+                </a>
+
+            </div>
+
+
+            <div class="socials" style="justify-content:center;">
+
+                <a href="https://github.com/sadaruddin-prog"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+                <a href="https://linkedin.com/in/sadaralimahar"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="fab fa-linkedin"></i>
+
+                </a>
+
+                <a href="mailto:sadaralimahar78@gmail.com">
+
+                    <i class="fas fa-envelope"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </section>
 
+
+<!-- ================= FOOTER ================= -->
+
 <footer>
- <div class="container">
-  <p>© <span id="year"></span> Sadar Uddin. Crafted with passion for Software Quality.</p>
-  <p style="margin-top:9px">Junior SQA Engineer | Pakistan</p>
- </div>
+
+    <div class="container">
+
+        <p>
+            © <span id="year"></span> Sadar Uddin.
+            All Rights Reserved.
+        </p>
+
+        <p style="margin-top:7px;">
+            Junior SQA Engineer | Software Quality Assurance
+        </p>
+
+    </div>
+
 </footer>
 
+
+<!-- ================= JAVASCRIPT ================= -->
+
 <script>
-const menu=document.getElementById("menu");
-const navLinks=document.getElementById("navLinks");
 
-menu.addEventListener("click",()=>{
- navLinks.classList.toggle("active");
-});
+    // Current Year
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
- link.addEventListener("click",()=>navLinks.classList.remove("active"));
-});
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 
-document.getElementById("year").textContent=new Date().getFullYear();
 
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add("show");
-   observer.unobserve(entry.target);
-  }
- });
-},{threshold:0.12});
+    // Mobile Navigation
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+    const menu = document.getElementById("menu");
+
+    const navLinks = document.getElementById("navLinks");
+
+    menu.addEventListener("click", function () {
+
+        navLinks.classList.toggle("active");
+
+        const icon = menu.querySelector("i");
+
+        icon.classList.toggle("fa-bars");
+
+        icon.classList.toggle("fa-xmark");
+
+    });
+
+
+    // Close Menu After Clicking Link
+
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+
+            const icon = menu.querySelector("i");
+
+            icon.classList.add("fa-bars");
+
+            icon.classList.remove("fa-xmark");
+
+        });
+
+    });
+
 </script>
+
 </body>
 </html>
