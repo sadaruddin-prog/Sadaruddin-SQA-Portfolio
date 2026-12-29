@@ -1,35 +1,22 @@
-```javascript
-const themeSelect = document.getElementById("themeSelect");
 
-const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
-
-document.documentElement.setAttribute("data-theme", savedTheme);
-themeSelect.value = savedTheme;
-
-themeSelect.addEventListener("change", function () {
-  const theme = this.value;
-
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("portfolio-theme", theme);
-});
-
-const menuBtn = document.getElementById("menuBtn");
+const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
 
-menuBtn.addEventListener("click", function () {
+// Mobile navigation
+menuToggle.addEventListener("click", () => {
   navigation.classList.toggle("active");
 
-  menuBtn.textContent =
-    navigation.classList.contains("active") ? "✕" : "☰";
+  const isOpen = navigation.classList.contains("active");
+  menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
-document.querySelectorAll(".navigation a").forEach(link => {
+// Close menu after clicking a navigation link
+document.querySelectorAll(".navigation a").forEach((link) => {
   link.addEventListener("click", () => {
     navigation.classList.remove("active");
-    menuBtn.textContent = "☰";
+    menuToggle.textContent = "☰";
   });
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-```
+// Automatically update copyright year
+document.getElementById("year").textContent = new Date().getFullYear();
