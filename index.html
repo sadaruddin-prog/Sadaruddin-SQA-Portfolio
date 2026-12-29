@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sadaruddin | Junior SQA Engineer specializing in Manual Testing, API Testing and Automation.">
-  <title>Sadaruddin — Quality Assurance Engineer</title>
+  <meta name="description" content="Sadaruddin - Junior SQA Engineer specializing in Manual Testing, API Testing and Playwright Automation.">
+  <meta name="author" content="Sadaruddin">
+  <title>Sadaruddin | Junior SQA Engineer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,491 +16,464 @@
 
 <body>
 
-<header class="header">
-  <div class="container navbar">
-    <a href="#home" class="brand">SADAR<span>.</span></a>
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#home" class="logo">S<span>.</span></a>
 
-    <nav class="navigation" id="navigation">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">Expertise</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
 
-    <div class="nav-right">
-      <select id="themeSelect" aria-label="Select theme">
-        <option value="dark">Dark</option>
-        <option value="light">Light</option>
-        <option value="blue">Blue</option>
-      </select>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <nav class="navigation" id="navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+      </nav>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<!-- HERO -->
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
 
-<section class="hero" id="home">
-  <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="availability">
+            <span class="status-dot"></span>
+            AVAILABLE FOR REMOTE OPPORTUNITIES
+          </div>
 
-    <div class="hero-content">
-      <div class="availability">
-        <span class="status-dot"></span>
-        OPEN TO REMOTE OPPORTUNITIES
+          <p class="eyebrow">JUNIOR SOFTWARE QUALITY ASSURANCE ENGINEER</p>
+
+          <h1>
+            Quality is not an option.
+            <span>It's the standard.</span>
+          </h1>
+
+          <p class="hero-description">
+            Hi, I'm <strong>Sadaruddin</strong>. I test software,
+            identify bugs, validate APIs and build reliable automated
+            testing solutions to improve product quality.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/sadaralimahar/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="mailto:sadaralimahar78@gmail.com">Email ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-top">
+            <span>QUALITY ASSURANCE</span>
+            <span class="panel-indicator">● ACTIVE</span>
+          </div>
+
+          <div class="panel-main">
+            <div class="terminal-icon">QA<span>/</span></div>
+            <h2>Think. Test. Verify.</h2>
+            <p>Building confidence through software quality.</p>
+          </div>
+
+          <div class="panel-stats">
+            <div>
+              <strong>01</strong>
+              <span>Manual Testing</span>
+            </div>
+            <div>
+              <strong>02</strong>
+              <span>API Testing</span>
+            </div>
+            <div>
+              <strong>03</strong>
+              <span>Automation</span>
+            </div>
+          </div>
+
+          <div class="panel-bottom">
+            <span>PRECISION IN EVERY TEST</span>
+            <span>EST. 2026</span>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-      <p class="intro-label">HELLO, I'M SADARUDDIN</p>
-
-      <h1>
-        Quality is not<br>
-        an option. It's<br>
-        <span>the standard.</span>
-      </h1>
-
-      <p class="hero-text">
-        Junior Software Quality Assurance Engineer focused on
-        delivering reliable software through structured testing,
-        API validation and browser automation.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">Explore Projects <span>↗</span></a>
-        <a href="mailto:sadaralimahar78@gmail.com" class="btn btn-secondary">Let's Connect</a>
-      </div>
-
-      <div class="social-links">
-        <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener">GITHUB ↗</a>
-        <a href="https://www.linkedin.com/in/sadaralimahar/" target="_blank" rel="noopener">LINKEDIN ↗</a>
-        <a href="mailto:sadaralimahar78@gmail.com">EMAIL ↗</a>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="visual-top">
-        <span>01 / PROFESSIONAL PROFILE</span>
-        <span>PAKISTAN</span>
-      </div>
-
-      <div class="visual-symbol">QA<span>.</span></div>
-
-      <div class="visual-caption">
-        <span>SOFTWARE QUALITY</span>
-        <h2>Think. Test. Improve.</h2>
-        <p>Finding issues before users do.</p>
-      </div>
-
-      <div class="visual-bottom">
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+      <div class="container trust-content">
         <span>MANUAL TESTING</span>
-        <span>API TESTING</span>
-        <span>AUTOMATION</span>
+        <span>API VALIDATION</span>
+        <span>PLAYWRIGHT</span>
+        <span>BUG REPORTING</span>
+        <span>QUALITY ASSURANCE</span>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
 
-<!-- INTRO STRIP -->
-
-<div class="expertise-strip">
-  <div class="container strip-content">
-    <span>MANUAL QA</span>
-    <i></i>
-    <span>API TESTING</span>
-    <i></i>
-    <span>PLAYWRIGHT</span>
-    <i></i>
-    <span>PYTEST</span>
-    <i></i>
-    <span>BUG REPORTING</span>
-  </div>
-</div>
-
-<!-- ABOUT -->
-
-<section class="section" id="about">
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-number">01 — ABOUT</span>
-      <h2>Behind every great product<br>is <span>quality engineering.</span></h2>
-    </div>
-
-    <div class="about-layout">
-
-      <div class="about-main">
-        <h3>A little about me.</h3>
-        <p>
-          I am Sadaruddin, a Software Engineering student building
-          my professional career in Software Quality Assurance.
-          I enjoy exploring applications, identifying defects,
-          validating functionality and improving software reliability.
-        </p>
-
-        <p>
-          My practical learning includes manual testing, API testing,
-          test case design, bug reporting and automation using
-          Playwright and Pytest.
-        </p>
-
-        <p>
-          I believe quality is achieved through attention to detail,
-          logical thinking and consistent testing.
-        </p>
-      </div>
-
-      <div class="about-details">
-        <div class="detail-row">
-          <span>FULL NAME</span>
-          <strong>Sadaruddin</strong>
+        <div class="section-heading">
+          <span class="section-number">01 — ABOUT</span>
+          <h2>Focused on quality.<br><span>Driven by details.</span></h2>
         </div>
-        <div class="detail-row">
-          <span>PROFESSION</span>
-          <strong>Junior SQA Engineer</strong>
-        </div>
-        <div class="detail-row">
-          <span>LOCATION</span>
-          <strong>Sindh, Pakistan</strong>
-        </div>
-        <div class="detail-row">
-          <span>WORK MODE</span>
-          <strong>Remote</strong>
-        </div>
-        <div class="detail-row">
-          <span>EMAIL</span>
-          <strong>sadaralimahar78@gmail.com</strong>
-        </div>
-      </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-
-<section class="section section-alt" id="skills">
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-number">02 — EXPERTISE</span>
-      <h2>Technical <span>capabilities.</span></h2>
-      <p>Tools, technologies and testing concepts I have practiced.</p>
-    </div>
-
-    <div class="expertise-grid">
-
-      <article class="expertise-card">
-        <span class="card-index">01</span>
-        <div class="card-icon">01</div>
-        <h3>Manual Testing</h3>
-        <p>Functional testing, test scenarios, defect identification and verification.</p>
-        <div class="tags">
-          <span>Functional</span>
-          <span>Regression</span>
-          <span>Smoke</span>
-          <span>Sanity</span>
-          <span>Test Cases</span>
-        </div>
-      </article>
-
-      <article class="expertise-card">
-        <span class="card-index">02</span>
-        <div class="card-icon">02</div>
-        <h3>Automation Testing</h3>
-        <p>Browser automation and reusable test structures for web applications.</p>
-        <div class="tags">
-          <span>Playwright</span>
-          <span>Python</span>
-          <span>Pytest</span>
-          <span>POM</span>
-        </div>
-      </article>
-
-      <article class="expertise-card">
-        <span class="card-index">03</span>
-        <div class="card-icon">03</div>
-        <h3>API Testing</h3>
-        <p>Testing endpoints, validating responses and checking HTTP status codes.</p>
-        <div class="tags">
-          <span>Postman</span>
-          <span>REST API</span>
-          <span>GET</span>
-          <span>POST</span>
-          <span>JSON</span>
-        </div>
-      </article>
-
-      <article class="expertise-card">
-        <span class="card-index">04</span>
-        <div class="card-icon">04</div>
-        <h3>QA Tools</h3>
-        <p>Organizing defects, tracking work and managing project repositories.</p>
-        <div class="tags">
-          <span>Jira</span>
-          <span>Git</span>
-          <span>GitHub</span>
-        </div>
-      </article>
-
-      <article class="expertise-card">
-        <span class="card-index">05</span>
-        <div class="card-icon">05</div>
-        <h3>Web Technologies</h3>
-        <p>Understanding web structure and browser-based application behavior.</p>
-        <div class="tags">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-      </article>
-
-      <article class="expertise-card">
-        <span class="card-index">06</span>
-        <div class="card-icon">06</div>
-        <h3>QA Fundamentals</h3>
-        <p>Understanding software development and quality assurance processes.</p>
-        <div class="tags">
-          <span>SDLC</span>
-          <span>STLC</span>
-          <span>Defect Life Cycle</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-
-<section class="section" id="projects">
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-number">03 — SELECTED WORK</span>
-      <h2>Projects that demonstrate<br><span>practical experience.</span></h2>
-      <p>Hands-on QA work and technical practice.</p>
-    </div>
-
-    <div class="projects-list">
-
-      <article class="project">
-        <div class="project-number">01</div>
-        <div class="project-content">
-          <span class="project-category">WEB AUTOMATION / PYTHON</span>
-          <h3>SauceDemo Automation Testing</h3>
-          <p>
-            Browser automation project covering login, product
-            selection, cart and checkout workflows using
-            Playwright, Pytest and Page Object Model.
-          </p>
-          <div class="tags">
-            <span>Python</span>
-            <span>Playwright</span>
-            <span>Pytest</span>
-            <span>POM</span>
+        <div class="about-grid">
+          <div class="about-label">
+            <span class="large-mark">S.</span>
+            <p>JUNIOR SQA ENGINEER</p>
           </div>
-          <a href="https://github.com/sadaruddin-prog/SQA-Automation-Testing"
-             target="_blank" rel="noopener" class="project-link">
-            EXPLORE REPOSITORY ↗
-          </a>
-        </div>
-        <div class="project-side">AUTOMATION</div>
-      </article>
 
-      <article class="project">
-        <div class="project-number">02</div>
-        <div class="project-content">
-          <span class="project-category">API / BACKEND TESTING</span>
-          <h3>REST API Testing Project</h3>
-          <p>
-            API testing practice using JSONPlaceholder, including
-            GET and POST requests, response validation and
-            HTTP status code verification.
-          </p>
-          <div class="tags">
-            <span>Postman</span>
-            <span>REST API</span>
-            <span>JSON</span>
-            <span>HTTP</span>
+          <div class="about-content">
+            <h3>Making software more reliable, one test at a time.</h3>
+
+            <p>
+              I am a Software Engineering student and aspiring
+              Software Quality Assurance Engineer from Sindh, Pakistan.
+              I enjoy testing websites and applications, finding
+              defects, writing test cases and validating software behavior.
+            </p>
+
+            <p>
+              My practical experience includes manual testing,
+              REST API testing with Postman, and browser automation
+              using Playwright and Python.
+            </p>
+
+            <p>
+              I believe quality is not just about finding bugs.
+              It is about improving user experience, reliability
+              and confidence in every release.
+            </p>
+
+            <div class="about-details">
+              <div>
+                <span>LOCATION</span>
+                <strong>Sindh, Pakistan</strong>
+              </div>
+              <div>
+                <span>WORK PREFERENCE</span>
+                <strong>Remote</strong>
+              </div>
+              <div>
+                <span>ROLE</span>
+                <strong>Junior SQA Engineer</strong>
+              </div>
+              <div>
+                <span>EMAIL</span>
+                <strong>sadaralimahar78@gmail.com</strong>
+              </div>
+            </div>
           </div>
-          <a href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project"
-             target="_blank" rel="noopener" class="project-link">
-            EXPLORE REPOSITORY ↗
-          </a>
         </div>
-        <div class="project-side">API TESTING</div>
-      </article>
 
-      <article class="project">
-        <div class="project-number">03</div>
-        <div class="project-content">
-          <span class="project-category">WEBSITE / QUALITY ASSURANCE</span>
-          <h3>Technify Website Testing</h3>
-          <p>
-            Website testing project focused on reviewing
-            application behavior, identifying issues and
-            organizing quality assurance activities.
-          </p>
-          <div class="tags">
-            <span>Website Testing</span>
-            <span>QA</span>
-            <span>Bug Reporting</span>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-number">02 — EXPERTISE</span>
+          <h2>Tools & <span>Technologies.</span></h2>
+          <p>My technical toolkit for testing and improving software quality.</p>
+        </div>
+
+        <div class="skills-grid">
+
+          <article class="skill-card">
+            <span class="skill-number">01</span>
+            <div class="skill-icon">01</div>
+            <h3>Manual Testing</h3>
+            <p>Testing applications manually and identifying functional issues.</p>
+            <div class="tags">
+              <span>Test Cases</span>
+              <span>Bug Reporting</span>
+              <span>Regression</span>
+              <span>Smoke Testing</span>
+              <span>Sanity Testing</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">02</span>
+            <div class="skill-icon">02</div>
+            <h3>API Testing</h3>
+            <p>Validating REST APIs, responses, status codes and data.</p>
+            <div class="tags">
+              <span>Postman</span>
+              <span>REST API</span>
+              <span>JSON</span>
+              <span>GET / POST</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">03</span>
+            <div class="skill-icon">03</div>
+            <h3>Automation Testing</h3>
+            <p>Automating browser workflows and validating application behavior.</p>
+            <div class="tags">
+              <span>Playwright</span>
+              <span>Python</span>
+              <span>Pytest</span>
+              <span>POM</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">04</span>
+            <div class="skill-icon">04</div>
+            <h3>Tools & Workflow</h3>
+            <p>Managing test activities, tracking defects and version control.</p>
+            <div class="tags">
+              <span>Jira</span>
+              <span>Git</span>
+              <span>GitHub</span>
+              <span>SDLC</span>
+              <span>STLC</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-number">03 — SELECTED WORK</span>
+          <h2>Projects that demonstrate <span>my skills.</span></h2>
+          <p>Practical testing projects and hands-on quality assurance work.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <div class="project-top">
+              <span>01 / AUTOMATION</span>
+              <span class="project-type">PYTHON</span>
+            </div>
+
+            <div class="project-visual visual-one">
+              <span class="visual-label">AUTOMATION</span>
+              <strong>TEST<span>_</span>SUITE</strong>
+              <span class="visual-caption">PLAYWRIGHT + PYTEST</span>
+            </div>
+
+            <div class="project-info">
+              <h3>SauceDemo Automation Testing</h3>
+              <p>
+                Automated web application testing using Python,
+                Pytest and Playwright with Page Object Model structure.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>Pytest</span>
+                <span>Playwright</span>
+                <span>POM</span>
+              </div>
+              <a href="https://github.com/sadaruddin-prog/SQA-Automation-Testing"
+                 target="_blank" rel="noopener" class="project-link">
+                View GitHub Repository ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span>02 / API TESTING</span>
+              <span class="project-type">POSTMAN</span>
+            </div>
+
+            <div class="project-visual visual-two">
+              <span class="visual-label">API VALIDATION</span>
+              <strong>200 <span>OK</span></strong>
+              <span class="visual-caption">REST API TESTING</span>
+            </div>
+
+            <div class="project-info">
+              <h3>REST API Testing Project</h3>
+              <p>
+                Tested JSONPlaceholder API endpoints and validated
+                HTTP status codes, response data and API behavior.
+              </p>
+              <div class="tags">
+                <span>Postman</span>
+                <span>REST API</span>
+                <span>JSON</span>
+                <span>HTTP</span>
+              </div>
+              <a href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project"
+                 target="_blank" rel="noopener" class="project-link">
+                View GitHub Repository ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span>03 / WEB TESTING</span>
+              <span class="project-type">QA</span>
+            </div>
+
+            <div class="project-visual visual-three">
+              <span class="visual-label">WEBSITE QUALITY</span>
+              <strong>BUG<span>_</span>CHECK</strong>
+              <span class="visual-caption">WEBSITE TESTING</span>
+            </div>
+
+            <div class="project-info">
+              <h3>Technify Website Testing</h3>
+              <p>
+                Website testing work focused on identifying issues
+                and validating website functionality.
+              </p>
+              <div class="tags">
+                <span>Web Testing</span>
+                <span>QA</span>
+                <span>Bug Reporting</span>
+              </div>
+              <a href="https://github.com/sadaruddin-prog/Technify-Website-Automation-Testing"
+                 target="_blank" rel="noopener" class="project-link">
+                View GitHub Repository ↗
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section-alt" id="process">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-number">04 — WORKFLOW</span>
+          <h2>My testing <span>approach.</span></h2>
+          <p>A structured approach to finding defects and improving quality.</p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-item">
+            <span>01</span>
+            <h3>Understand</h3>
+            <p>Understand requirements, features and expected behavior.</p>
+          </article>
+
+          <article class="process-item">
+            <span>02</span>
+            <h3>Plan</h3>
+            <p>Prepare test scenarios, test cases and testing scope.</p>
+          </article>
+
+          <article class="process-item">
+            <span>03</span>
+            <h3>Execute</h3>
+            <p>Perform tests and validate actual application behavior.</p>
+          </article>
+
+          <article class="process-item">
+            <span>04</span>
+            <h3>Report</h3>
+            <p>Document defects, verify fixes and perform regression testing.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+      <div class="container">
+
+        <div class="section-heading">
+          <span class="section-number">05 — ACADEMIC</span>
+          <h2>Academic <span>Background.</span></h2>
+        </div>
+
+        <div class="education-card">
+          <div class="education-date">CURRENT</div>
+          <div class="education-details">
+            <span class="education-label">UNIVERSITY EDUCATION</span>
+            <h3>BS Software Engineering</h3>
+            <p>University of Sindh, Jamshoro</p>
+            <span class="education-status">8th Semester</span>
           </div>
-          <a href="https://github.com/sadaruddin-prog/Technify-Website-Automation-Testing"
-             target="_blank" rel="noopener" class="project-link">
-            EXPLORE REPOSITORY ↗
-          </a>
+          <div class="education-symbol">EDU.</div>
         </div>
-        <div class="project-side">WEB QA</div>
-      </article>
 
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-
-<section class="section section-alt">
-  <div class="container">
-
-    <div class="section-heading">
-      <span class="section-number">04 — METHODOLOGY</span>
-      <h2>My approach to <span>quality.</span></h2>
-    </div>
-
-    <div class="process-grid">
-      <div class="process-card">
-        <span>01</span>
-        <h3>Understand</h3>
-        <p>Review requirements and understand expected functionality.</p>
       </div>
-      <div class="process-card">
-        <span>02</span>
-        <h3>Plan</h3>
-        <p>Prepare scenarios, test cases and relevant test data.</p>
-      </div>
-      <div class="process-card">
-        <span>03</span>
-        <h3>Execute</h3>
-        <p>Perform manual and automation testing.</p>
-      </div>
-      <div class="process-card">
-        <span>04</span>
-        <h3>Report</h3>
-        <p>Document reproducible defects with clear evidence.</p>
-      </div>
-      <div class="process-card">
-        <span>05</span>
-        <h3>Retest</h3>
-        <p>Verify fixes and check related functionality.</p>
-      </div>
-      <div class="process-card">
-        <span>06</span>
-        <h3>Improve</h3>
-        <p>Identify opportunities to improve software quality.</p>
-      </div>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <!-- CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
 
-<!-- EDUCATION -->
+        <div class="contact-box">
+          <span class="section-number">06 — GET IN TOUCH</span>
 
-<section class="section" id="education">
-  <div class="container">
+          <h2>Let's build better<br><span>software together.</span></h2>
 
-    <div class="section-heading">
-      <span class="section-number">05 — EDUCATION</span>
-      <h2>Academic <span>background.</span></h2>
-    </div>
+          <p>
+            Looking for a motivated Junior SQA Engineer for your team?
+            Let's connect and discuss opportunities.
+          </p>
 
-    <div class="education-list">
+          <div class="contact-actions">
+            <a href="mailto:sadaralimahar78@gmail.com" class="btn btn-primary">
+              Send Me an Email ↗
+            </a>
 
-      <article class="education-item">
-        <div class="education-date">CURRENT</div>
-        <div>
-          <h3>BS Software Engineering</h3>
-          <p>University of Sindh, Jamshoro</p>
-          <span>8th Semester — Final result pending update.</span>
+            <a href="https://www.linkedin.com/in/sadaralimahar/"
+               target="_blank" rel="noopener" class="btn btn-outline">
+              Connect on LinkedIn ↗
+            </a>
+          </div>
+
+          <div class="contact-email">
+            <span>EMAIL ADDRESS</span>
+            <a href="mailto:sadaralimahar78@gmail.com">
+              sadaralimahar78@gmail.com
+            </a>
+          </div>
         </div>
-      </article>
 
-      <article class="education-item">
-        <div class="education-date">COMPLETED</div>
-        <div>
-          <h3>DAE Civil Engineering</h3>
-          <p>Polytechnic Institute of Ghotki</p>
-          <span>SBTE Karachi · 859 / 1200</span>
-        </div>
-      </article>
-
-      <article class="education-item">
-        <div class="education-date">COMPLETED</div>
-        <div>
-          <h3>Matriculation — Science</h3>
-          <p>Sukkur Board</p>
-          <span>647 / 850</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact-section" id="contact">
-  <div class="container">
-
-    <div class="contact-box">
-      <span class="section-number">06 — CONTACT</span>
-      <h2>Let's build better<br><span>software together.</span></h2>
-      <p>
-        Open to junior SQA opportunities, remote internships
-        and professional collaboration.
-      </p>
-
-      <a href="mailto:sadaralimahar78@gmail.com" class="btn btn-primary">
-        GET IN TOUCH ↗
-      </a>
-    </div>
-
-    <div class="contact-details">
-      <div>
-        <span>EMAIL</span>
-        <a href="mailto:sadaralimahar78@gmail.com">sadaralimahar78@gmail.com</a>
       </div>
-      <div>
-        <span>GITHUB</span>
-        <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener">github.com/sadaruddin-prog</a>
-      </div>
-      <div>
-        <span>LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/sadaralimahar/" target="_blank" rel="noopener">LinkedIn Profile ↗</a>
-      </div>
-      <div>
-        <span>LOCATION</span>
-        <strong>Sindh, Pakistan</strong>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <a href="#home" class="logo">S<span>.</span></a>
+
+      <p>© <span id="year"></span> Sadaruddin. All rights reserved.</p>
+
+      <div class="footer-links">
+        <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sadaralimahar/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
+  </footer>
 
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="container footer-content">
-    <a href="#home" class="brand">SADAR<span>.</span></a>
-    <p>© <span id="year"></span> Sadaruddin. All rights reserved.</p>
-    <a href="#home">BACK TO TOP ↑</a>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
