@@ -2,1482 +2,916 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Sadaruddin - Junior SQA Engineer specializing in Manual Testing, API Testing and Playwright Automation.">
-
-<title>Sadaruddin | SQA Engineer Portfolio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --red: #a92512;
-  --red-dark: #741d14;
-  --red-light: #c33b20;
-  --cream: #f2ece3;
-  --cream-dark: #e6ddd1;
-  --black: #151211;
-  --black-soft: #201a18;
-  --white: #fffaf4;
-  --gray: #a9a09a;
-  --gold: #bd895c;
-  --line: rgba(255,255,255,.13);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--cream);
-  color: var(--black);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-img {
-  max-width: 100%;
-}
-
-/* =========================
-   NAVIGATION
-========================= */
-
-.navbar {
-  height: 84px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--cream);
-  position: relative;
-  z-index: 10;
-}
-
-.logo {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -1.5px;
-}
-
-.logo span {
-  color: var(--red);
-}
-
-.nav-links {
-  display: flex;
-  gap: 34px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .8px;
-}
-
-.nav-links a {
-  color: #625954;
-  transition: .25s;
-}
-
-.nav-links a:hover {
-  color: var(--red);
-}
-
-.contact-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 15px;
-  background: var(--red);
-  color: white;
-  padding: 13px 20px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .7px;
-  transition: .25s;
-}
-
-.contact-nav:hover {
-  background: var(--black);
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-  min-height: 740px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--black);
-  overflow: hidden;
-}
-
-.hero-left {
-  padding: 95px 8% 65px 14%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-  background:
-    radial-gradient(circle at 10% 85%, rgba(169,37,18,.16), transparent 45%),
-    var(--black);
-}
-
-.hero-left::before {
-  content: "01";
-  position: absolute;
-  bottom: 35px;
-  left: 14%;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 120px;
-  font-weight: 700;
-  color: rgba(255,255,255,.025);
-  pointer-events: none;
-}
-
-.hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  color: #d3b59e;
-  font-size: 11px;
-  letter-spacing: 2.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 35px;
-}
-
-.hero-eyebrow::before {
-  content: "";
-  width: 34px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(65px, 8vw, 112px);
-  font-weight: 700;
-  line-height: .87;
-  letter-spacing: -7px;
-  color: var(--white);
-  text-transform: uppercase;
-}
-
-.hero-title span {
-  display: block;
-}
-
-.hero-title .accent {
-  color: #c77d57;
-}
-
-.hero-role {
-  margin-top: 28px;
-  color: #d7c2b5;
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
-}
-
-.hero-role span {
-  color: #e08a65;
-}
-
-.hero-description {
-  max-width: 430px;
-  margin-top: 20px;
-  color: #aaa09a;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 34px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  padding: 15px 23px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .8px;
-  transition: .25s;
-}
-
-.btn-primary {
-  background: var(--red);
-  color: white;
-}
-
-.btn-primary:hover {
-  background: white;
-  color: var(--black);
-}
-
-.btn-secondary {
-  border: 1px solid #62534c;
-  color: white;
-}
-
-.btn-secondary:hover {
-  border-color: white;
-}
-
-.hero-note {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 60px;
-  color: #b9aaa0;
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.hero-note span {
-  width: 7px;
-  height: 7px;
-  background: #bd895c;
-  border-radius: 50%;
-}
-
-/* PORTRAIT PANEL */
-
-.hero-right {
-  position: relative;
-  min-height: 740px;
-  overflow: hidden;
-  background: #a92512;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.hero-right::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(70,10,5,.08),
-    transparent 45%,
-    rgba(35,10,8,.13)
-  );
-  z-index: 1;
-  pointer-events: none;
-}
-
-.hero-person {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 740px;
-  object-fit: contain;
-  object-position: center bottom;
-}
-
-/* =========================
-   SHARED SECTION STYLES
-========================= */
-
-section {
-  padding: 115px 8%;
-}
-
-.section-top {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 27px;
-}
-
-.section-number {
-  color: var(--red);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.section-label {
-  color: var(--red);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-}
-
-.section-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(42px, 6vw, 78px);
-  line-height: 1;
-  letter-spacing: -4px;
-  font-weight: 700;
-}
-
-.serif {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-style: italic;
-}
-
-/* =========================
-   ABOUT
-========================= */
-
-.about {
-  background: var(--cream);
-}
-
-.about-heading {
-  max-width: 850px;
-  color: var(--black);
-}
-
-.about-heading span {
-  color: var(--red);
-}
-
-.about-layout {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 100px;
-  margin-top: 65px;
-  align-items: start;
-}
-
-.about-copy {
-  max-width: 580px;
-  color: #655b54;
-  font-size: 14px;
-  line-height: 2.2;
-}
-
-.about-copy p + p {
-  margin-top: 20px;
-}
-
-.about-side {
-  border-top: 1px solid #cfc4b8;
-}
-
-.about-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 18px 0;
-  border-bottom: 1px solid #cfc4b8;
-  font-size: 12px;
-}
-
-.about-row span {
-  color: #85766c;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-}
-
-.about-row strong {
-  text-align: right;
-  color: #251d19;
-}
-
-/* =========================
-   HIGHLIGHT STRIP
-========================= */
-
-.highlight-strip {
-  background: var(--red);
-  color: white;
-  padding: 37px 8%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.highlight {
-  padding: 8px 25px;
-  border-left: 1px solid rgba(255,255,255,.3);
-}
-
-.highlight:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.highlight h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 36px;
-}
-
-.highlight p {
-  margin-top: 5px;
-  font-size: 10px;
-  color: rgba(255,255,255,.75);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-/* =========================
-   SKILLS
-========================= */
-
-.skills {
-  background: var(--black);
-  color: var(--white);
-}
-
-.skills .section-label {
-  color: var(--gold);
-}
-
-.skills-heading {
-  max-width: 750px;
-}
-
-.skills-heading span {
-  color: #c47a58;
-}
-
-.skills-intro {
-  color: var(--gray);
-  max-width: 500px;
-  margin-top: 20px;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.skills-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  margin-top: 65px;
-}
-
-.skill-list {
-  border-top: 1px solid var(--line);
-}
-
-.skill {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 15px;
-  padding: 23px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.skill-num {
-  color: var(--gold);
-  font-size: 11px;
-  padding-top: 4px;
-}
-
-.skill h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.skill p {
-  color: var(--gray);
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.tools-panel {
-  background: var(--black-soft);
-  padding: 35px;
-  align-self: start;
-  border: 1px solid var(--line);
-}
-
-.tools-panel h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 29px;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-
-.tools-panel p {
-  color: var(--gray);
-  font-size: 12px;
-  line-height: 1.8;
-  margin-bottom: 25px;
-}
-
-.tools-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.tool {
-  border: 1px solid #493b34;
-  color: #ddd0c7;
-  padding: 11px 15px;
-  font-size: 11px;
-  transition: .2s;
-}
-
-.tool:hover {
-  border-color: var(--gold);
-  color: white;
-}
-
-/* =========================
-   PROJECTS
-========================= */
-
-.projects {
-  background: var(--cream);
-}
-
-.projects-heading {
-  max-width: 700px;
-}
-
-.projects-heading span {
-  color: var(--red);
-}
-
-.project-list {
-  margin-top: 65px;
-  border-top: 1px solid #cfc4b8;
-}
-
-.project {
-  display: grid;
-  grid-template-columns: 70px 1fr 55px;
-  align-items: center;
-  gap: 20px;
-  padding: 32px 5px;
-  border-bottom: 1px solid #cfc4b8;
-  transition: .25s;
-}
-
-.project:hover {
-  padding-left: 18px;
-  background: rgba(169,37,18,.035);
-}
-
-.project-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  color: #b4a59a;
-}
-
-.project h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(20px, 3vw, 29px);
-  color: #201815;
-}
-
-.project p {
-  color: #82746a;
-  font-size: 11px;
-  margin-top: 9px;
-}
-
-.project-arrow {
-  width: 42px;
-  height: 42px;
-  border: 1px solid #cfc4b8;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--red);
-  font-size: 20px;
-  transition: .25s;
-}
-
-.project:hover .project-arrow {
-  background: var(--red);
-  color: white;
-  border-color: var(--red);
-}
-
-.github-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 35px;
-  padding: 15px 22px;
-  background: var(--black);
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  transition: .25s;
-}
-
-.github-link:hover {
-  background: var(--red);
-}
-
-/* =========================
-   PROCESS
-========================= */
-
-.process {
-  background: #e7ded4;
-}
-
-.process-heading {
-  max-width: 750px;
-}
-
-.process-heading span {
-  color: var(--red);
-}
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-  margin-top: 65px;
-}
-
-.process-item {
-  border-top: 1px solid #bcb0a5;
-  padding-top: 25px;
-}
-
-.process-item span {
-  color: var(--red);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.process-item h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 20px;
-  margin: 22px 0 12px;
-}
-
-.process-item p {
-  color: #74675e;
-  font-size: 11px;
-  line-height: 1.9;
-}
-
-/* =========================
-   CONTACT
-========================= */
-
-.contact {
-  position: relative;
-  overflow: hidden;
-  background: var(--red);
-  color: white;
-}
-
-.contact::after {
-  content: "S";
-  position: absolute;
-  right: 5%;
-  bottom: -150px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 470px;
-  line-height: 1;
-  font-weight: 700;
-  color: rgba(255,255,255,.045);
-  pointer-events: none;
-}
-
-.contact .section-label {
-  color: #f0c5a9;
-}
-
-.contact-heading {
-  max-width: 900px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(55px, 10vw, 125px);
-  line-height: .9;
-  letter-spacing: -7px;
-  position: relative;
-  z-index: 1;
-}
-
-.contact-heading span {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-style: italic;
-}
-
-.contact-description {
-  max-width: 450px;
-  margin-top: 27px;
-  font-size: 13px;
-  line-height: 1.9;
-  color: rgba(255,255,255,.8);
-  position: relative;
-  z-index: 1;
-}
-
-.contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 35px;
-  padding: 16px 24px;
-  background: var(--cream);
-  color: var(--red-dark);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  position: relative;
-  z-index: 1;
-  transition: .25s;
-}
-
-.contact-link:hover {
-  background: var(--black);
-  color: white;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-  padding: 30px 8%;
-  background: var(--black);
-  color: #a59a92;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  font-size: 10px;
-  letter-spacing: .7px;
-}
-
-.footer-links {
-  display: flex;
-  gap: 20px;
-}
-
-footer a:hover {
-  color: #d49a73;
-}
-
-/* =========================
-   TABLET
-========================= */
-
-@media (max-width: 900px) {
-
-  .hero {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero-left {
-    padding-left: 8%;
-    padding-right: 5%;
-  }
-
-  .hero-title {
-    font-size: clamp(62px, 9vw, 90px);
-    letter-spacing: -5px;
-  }
-
-  .hero-right {
-    min-height: 680px;
-  }
-
-  .hero-person {
-    max-height: 680px;
-  }
-
-  .about-layout {
-    gap: 45px;
-  }
-
-  .skills-layout {
-    gap: 35px;
-  }
-
-  .process-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 650px) {
-
-  .navbar {
-    height: 72px;
-    padding: 0 5%;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .contact-nav {
-    padding: 11px 14px;
-    font-size: 10px;
-  }
-
-  .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: auto;
-  }
-
-  .hero-left {
-    padding: 105px 7% 40px;
-    min-height: 580px;
-    order: 1;
-  }
-
-  .hero-left::before {
-    left: 7%;
-    font-size: 85px;
-  }
-
-  .hero-title {
-    font-size: clamp(65px, 15vw, 95px);
-    letter-spacing: -5px;
-  }
-
-  .hero-role {
-    font-size: 22px;
-  }
-
-  .hero-description {
-    max-width: 350px;
-    font-size: 12px;
-  }
-
-  .hero-note {
-    margin-top: 40px;
-  }
-
-  .hero-right {
-    order: 2;
-    min-height: 0;
-    height: auto;
-    aspect-ratio: 900 / 1500;
-    max-height: 700px;
-  }
-
-  .hero-person {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: contain;
-    object-position: center bottom;
-  }
-
-  section {
-    padding: 78px 7%;
-  }
-
-  .section-title {
-    font-size: clamp(40px, 11vw, 60px);
-    letter-spacing: -2.5px;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    margin-top: 40px;
-  }
-
-  .about-copy {
-    font-size: 13px;
-  }
-
-  .about-row {
-    font-size: 11px;
-  }
-
-  .highlight-strip {
-    padding: 30px 7%;
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-
-  .highlight {
-    padding: 5px 12px;
-  }
-
-  .highlight h3 {
-    font-size: 25px;
-  }
-
-  .highlight p {
-    font-size: 8px;
-    line-height: 1.6;
-  }
-
-  .skills-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    margin-top: 40px;
-  }
-
-  .tools-panel {
-    padding: 25px;
-  }
-
-  .project-list {
-    margin-top: 40px;
-  }
-
-  .project {
-    grid-template-columns: 35px 1fr 35px;
-    gap: 12px;
-    padding: 25px 0;
-  }
-
-  .project-number {
-    font-size: 20px;
-  }
-
-  .project h3 {
-    font-size: 17px;
-  }
-
-  .project p {
-    font-size: 10px;
-    line-height: 1.7;
-  }
-
-  .project-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 16px;
-  }
-
-  .process-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 35px 18px;
-  }
-
-  .process-item h3 {
-    font-size: 17px;
-  }
-
-  .contact-heading {
-    font-size: clamp(48px, 13vw, 75px);
-    letter-spacing: -3px;
-  }
-
-  .contact::after {
-    font-size: 250px;
-    bottom: -65px;
-  }
-
-  footer {
-    padding: 27px 7%;
-    flex-direction: column;
-    align-items: flex-start;
-    line-height: 1.8;
-  }
-}
-
-@media (max-width: 370px) {
-
-  .hero-title {
-    font-size: 58px;
-  }
-
-  .hero-left {
-    min-height: 550px;
-  }
-
-  .highlight {
-    padding: 5px 7px;
-  }
-
-  .highlight h3 {
-    font-size: 21px;
-  }
-
-  .project h3 {
-    font-size: 15px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sadaruddin - Junior SQA Engineer | Manual Testing, API Testing and Automation.">
+  <title>Sadaruddin | Junior SQA Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --white: #ffffff;
+      --dark: #111827;
+      --muted: #667085;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    header {
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      font: 700 25px 'Space Grotesk', sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #475467;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-contact {
+      background: var(--dark);
+      color: white;
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 105px 0 90px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      background: var(--blue-light);
+      border: 1px solid #dbeafe;
+      padding: 8px 13px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 27px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    h1 {
+      font: 700 clamp(45px, 7vw, 78px)/1.08 'Space Grotesk', sans-serif;
+      letter-spacing: -4px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .hero-description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .stats {
+      display: flex;
+      gap: 55px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat strong {
+      display: block;
+      font: 700 30px 'Space Grotesk', sans-serif;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font: 700 clamp(30px, 4vw, 43px)/1.2 'Space Grotesk', sans-serif;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .about-note {
+      border-left: 3px solid var(--blue);
+      padding: 15px 20px;
+      background: white;
+      color: #475467;
+      font-size: 14px;
+      margin-top: 25px;
+    }
+
+    .about-panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .about-panel h3 {
+      font: 700 20px 'Space Grotesk', sans-serif;
+      margin-bottom: 22px;
+    }
+
+    .about-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .about-item:last-child {
+      border: 0;
+    }
+
+    .about-item span {
+      color: var(--muted);
+    }
+
+    .about-item strong {
+      text-align: right;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .skill-card {
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: white;
+      transition: .25s;
+    }
+
+    .skill-card:hover {
+      border-color: #93b4ff;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(16,24,40,.05);
+    }
+
+    .skill-number {
+      color: var(--blue);
+      font: 700 13px 'Space Grotesk', sans-serif;
+      margin-bottom: 18px;
+    }
+
+    .skill-card h3 {
+      font: 700 19px 'Space Grotesk', sans-serif;
+      margin-bottom: 9px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(16,24,40,.07);
+    }
+
+    .project-top {
+      height: 155px;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font: 700 26px 'Space Grotesk', sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .project-top span {
+      color: #60a5fa;
+    }
+
+    .project-body {
+      padding: 23px;
+    }
+
+    .project-type {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .project-body h3 {
+      font: 700 19px 'Space Grotesk', sans-serif;
+      margin: 10px 0;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 65px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* PROCESS */
+
+    .process {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .process-card {
+      border-top: 2px solid var(--blue);
+      padding-top: 20px;
+    }
+
+    .process-card strong {
+      font: 700 25px 'Space Grotesk', sans-serif;
+      color: #cbd5e1;
+    }
+
+    .process-card h3 {
+      font-size: 16px;
+      margin: 12px 0 8px;
+    }
+
+    .process-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      background: #111827;
+      color: white;
+      padding: 55px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .contact-box .section-title {
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #aeb8c8;
+      font-size: 14px;
+    }
+
+    .contact-box .btn {
+      white-space: nowrap;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 20px;
+    }
+
+    .socials a {
+      color: #475467;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .socials a:hover {
+      color: var(--blue);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        min-height: 65px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-contact {
+        padding: 9px 13px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 75px 0 65px;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .stats {
+        gap: 25px;
+        margin-top: 45px;
+      }
+
+      .stat strong {
+        font-size: 25px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .skill-grid,
+      .project-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 32px 24px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">SADAR<span>.</span></a>
 
-<nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-  <a href="#home" class="logo">SADAR<span>.</span></a>
-
-  <div class="nav-links">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Expertise</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-contact">Let's Connect ↗</a>
+    </nav>
   </div>
-
-  <a href="#contact" class="contact-nav">
-    LET'S CONNECT ↗
-  </a>
-
-</nav>
-
-<!-- HERO -->
-
-<header class="hero" id="home">
-
-  <div class="hero-left">
-
-    <div class="hero-eyebrow">
-      SOFTWARE QUALITY ASSURANCE
-    </div>
-
-    <h1 class="hero-title">
-      SADAR
-      <span>UDDIN<span class="accent">.</span></span>
-    </h1>
-
-    <div class="hero-role">
-      Junior <span>SQA Engineer</span>
-    </div>
-
-    <p class="hero-description">
-      I help make digital products more reliable through
-      thoughtful testing, clear bug reporting and practical
-      automation.
-    </p>
-
-    <div class="hero-actions">
-
-      <a href="#projects" class="btn btn-primary">
-        EXPLORE MY WORK ↗
-      </a>
-
-      <a href="#contact" class="btn btn-secondary">
-        CONTACT ME
-      </a>
-
-    </div>
-
-    <div class="hero-note">
-      <span></span>
-      OPEN TO REMOTE OPPORTUNITIES
-    </div>
-
-  </div>
-
-  <div class="hero-right">
-
-    <img
-      src="./sadaruddin.png"
-      class="hero-person"
-      alt="Sadaruddin - Junior SQA Engineer"
-    >
-
-  </div>
-
 </header>
 
-<!-- ABOUT -->
+<main>
 
-<section class="about" id="about">
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
 
-  <div class="section-top">
-    <span class="section-number">01</span>
-    <span class="section-label">A LITTLE ABOUT ME</span>
-  </div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Junior SQA Engineer
+        </div>
 
-  <h2 class="section-title about-heading">
-    I believe great software
-    deserves <span>great quality.</span>
-  </h2>
+        <h1>
+          Sadaruddin<br>
+          Building Quality.<br>
+          <span>Through Testing.</span>
+        </h1>
 
-  <div class="about-layout">
+        <p class="hero-description">
+          I test digital products, identify software defects and help
+          deliver reliable, user-friendly and high-quality applications.
+          Focused on manual testing, API testing and test automation.
+        </p>
 
-    <div class="about-copy">
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
 
-      <p>
-        I am Sadaruddin, a Software Engineering student and
-        aspiring Software Quality Assurance Engineer.
-      </p>
+        <div class="stats">
+          <div class="stat">
+            <strong>03</strong>
+            <span>Projects</span>
+          </div>
 
-      <p>
-        I enjoy exploring websites and applications, finding
-        issues, writing test cases and helping improve the
-        overall user experience.
-      </p>
+          <div class="stat">
+            <strong>32+</strong>
+            <span>Automated Tests Passed</span>
+          </div>
 
-      <p>
-        My practical focus includes Manual Testing, API Testing
-        and browser automation with Playwright, Python and Pytest.
-        I continue to develop my skills through hands-on projects.
-      </p>
+          <div class="stat">
+            <strong>QA</strong>
+            <span>Quality Focus</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container about-grid">
+
+      <div>
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">
+          Passionate About<br>Software Quality.
+        </h2>
+
+        <p class="about-text">
+          I am Sadaruddin, a Software Engineering student and aspiring
+          Junior SQA Engineer. I enjoy testing websites and applications,
+          writing test cases, identifying defects and improving user experience.
+        </p>
+
+        <p class="about-text">
+          My focus is on practical software testing, API validation,
+          automation fundamentals and continuous learning.
+        </p>
+
+        <div class="about-note">
+          My goal is simple: help build software that works correctly
+          and provides a better experience for users.
+        </div>
+      </div>
+
+      <div class="about-panel">
+        <h3>Professional Overview</h3>
+
+        <div class="about-item">
+          <span>Field</span>
+          <strong>Software Quality Assurance</strong>
+        </div>
+
+        <div class="about-item">
+          <span>Education</span>
+          <strong>BS Software Engineering</strong>
+        </div>
+
+        <div class="about-item">
+          <span>Focus</span>
+          <strong>Manual & Automation Testing</strong>
+        </div>
+
+        <div class="about-item">
+          <span>API Tool</span>
+          <strong>Postman</strong>
+        </div>
+
+        <div class="about-item">
+          <span>Automation</span>
+          <strong>Playwright & Pytest</strong>
+        </div>
+
+        <div class="about-item">
+          <span>Location</span>
+          <strong>Pakistan</strong>
+        </div>
+      </div>
 
     </div>
+  </section>
 
-    <div class="about-side">
+  <section class="skills" id="skills">
+    <div class="container">
 
-      <div class="about-row">
-        <span>Name</span>
-        <strong>Sadaruddin</strong>
-      </div>
+      <div class="section-label">My Expertise</div>
+      <h2 class="section-title">Tools & Technologies</h2>
+      <p class="section-description">
+        Technologies and testing practices I use in my learning
+        and practical QA projects.
+      </p>
 
-      <div class="about-row">
-        <span>Profession</span>
-        <strong>Junior SQA Engineer</strong>
-      </div>
+      <div class="skill-grid">
 
-      <div class="about-row">
-        <span>Education</span>
-        <strong>BS Software Engineering</strong>
-      </div>
-
-      <div class="about-row">
-        <span>Location</span>
-        <strong>Pakistan</strong>
-      </div>
-
-      <div class="about-row">
-        <span>Work Preference</span>
-        <strong>Remote</strong>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-<!-- HIGHLIGHTS -->
-
-<div class="highlight-strip">
-
-  <div class="highlight">
-    <h3>32/32</h3>
-    <p>Automation tests passed</p>
-  </div>
-
-  <div class="highlight">
-    <h3>03</h3>
-    <p>Practical projects</p>
-  </div>
-
-  <div class="highlight">
-    <h3>QA</h3>
-    <p>Quality focused</p>
-  </div>
-
-</div>
-
-<!-- SKILLS -->
-
-<section class="skills" id="skills">
-
-  <div class="section-top">
-    <span class="section-number">02</span>
-    <span class="section-label">MY EXPERTISE</span>
-  </div>
-
-  <h2 class="section-title skills-heading">
-    Testing is more than
-    <span>finding bugs.</span>
-  </h2>
-
-  <p class="skills-intro">
-    A practical approach to testing software, identifying
-    problems and validating product quality.
-  </p>
-
-  <div class="skills-layout">
-
-    <div class="skill-list">
-
-      <div class="skill">
-        <span class="skill-num">01</span>
-        <div>
+        <div class="skill-card">
+          <div class="skill-number">01 / TESTING</div>
           <h3>Manual Testing</h3>
-          <p>Functional, regression, smoke, sanity and exploratory testing.</p>
+          <p>Test cases, test scenarios, bug reporting, regression and functional testing.</p>
         </div>
-      </div>
 
-      <div class="skill">
-        <span class="skill-num">02</span>
-        <div>
+        <div class="skill-card">
+          <div class="skill-number">02 / API</div>
           <h3>API Testing</h3>
-          <p>REST API validation, HTTP methods, response codes and Postman.</p>
+          <p>REST API validation, HTTP methods, status codes and Postman collections.</p>
         </div>
-      </div>
 
-      <div class="skill">
-        <span class="skill-num">03</span>
-        <div>
-          <h3>Automation Testing</h3>
-          <p>Browser automation using Playwright, Python and Pytest.</p>
+        <div class="skill-card">
+          <div class="skill-number">03 / AUTOMATION</div>
+          <h3>Playwright</h3>
+          <p>Browser automation, locators, assertions and end-to-end testing.</p>
         </div>
-      </div>
 
-      <div class="skill">
-        <span class="skill-num">04</span>
-        <div>
-          <h3>Bug Reporting</h3>
-          <p>Clear bug reports with reproducible steps and expected results.</p>
+        <div class="skill-card">
+          <div class="skill-number">04 / PYTHON</div>
+          <h3>Python & Pytest</h3>
+          <p>Test scripts, fixtures, parametrization and automated test execution.</p>
         </div>
-      </div>
 
-      <div class="skill">
-        <span class="skill-num">05</span>
-        <div>
-          <h3>Test Documentation</h3>
-          <p>Test cases, test scenarios, checklists and test reports.</p>
+        <div class="skill-card">
+          <div class="skill-number">05 / MANAGEMENT</div>
+          <h3>Jira</h3>
+          <p>Bug tracking, issue reporting and basic test task management.</p>
         </div>
-      </div>
 
+        <div class="skill-card">
+          <div class="skill-number">06 / DEVELOPMENT</div>
+          <h3>Git & GitHub</h3>
+          <p>Version control, repositories, project documentation and collaboration.</p>
+        </div>
+
+      </div>
     </div>
+  </section>
 
-    <div class="tools-panel">
+  <section id="projects">
+    <div class="container">
 
-      <h3>Tools I Work With</h3>
-
-      <p>
-        Technologies and tools used in my testing practice
-        and automation projects.
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-description">
+        Practical testing projects demonstrating my approach
+        to software quality and validation.
       </p>
 
-      <div class="tools-list">
-        <span class="tool">Playwright</span>
-        <span class="tool">Python</span>
-        <span class="tool">Pytest</span>
-        <span class="tool">Postman</span>
-        <span class="tool">Jira</span>
-        <span class="tool">Git</span>
-        <span class="tool">GitHub</span>
-        <span class="tool">VS Code</span>
-        <span class="tool">HTML</span>
-        <span class="tool">CSS</span>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-top">Sauce<span>Demo</span></div>
+          <div class="project-body">
+            <div class="project-type">UI Automation</div>
+            <h3>SauceDemo Automation</h3>
+            <p>
+              Automated website testing using Python, Playwright
+              and Pytest, with 32 passing test cases.
+            </p>
+            <a class="project-link"
+               href="https://github.com/sadaruddin-prog/SQA-Automation-Testing"
+               target="_blank" rel="noopener">
+              View on GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">API<span> Testing</span></div>
+          <div class="project-body">
+            <div class="project-type">API Validation</div>
+            <h3>REST API Testing</h3>
+            <p>
+              API validation project using Postman and JSONPlaceholder,
+              covering different HTTP responses.
+            </p>
+            <a class="project-link"
+               href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project"
+               target="_blank" rel="noopener">
+              View on GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">Website<span> QA</span></div>
+          <div class="project-body">
+            <div class="project-type">Website Testing</div>
+            <h3>Technify Website Testing</h3>
+            <p>
+              Website quality assurance project focused on
+              identifying issues and validating functionality.
+            </p>
+            <a class="project-link"
+               href="https://github.com/sadaruddin-prog/Technify-Website-Automation-Testing"
+               target="_blank" rel="noopener">
+              View on GitHub ↗
+            </a>
+          </div>
+        </article>
+
       </div>
-
     </div>
+  </section>
 
-  </div>
+  <section class="process">
+    <div class="container">
 
-</section>
+      <div class="section-label">My Approach</div>
+      <h2 class="section-title">How I Test Software</h2>
 
-<!-- PROJECTS -->
+      <div class="process-grid">
 
-<section class="projects" id="projects">
+        <div class="process-card">
+          <strong>01</strong>
+          <h3>Understand</h3>
+          <p>Understand requirements, features and expected behaviour.</p>
+        </div>
 
-  <div class="section-top">
-    <span class="section-number">03</span>
-    <span class="section-label">SELECTED PROJECTS</span>
-  </div>
+        <div class="process-card">
+          <strong>02</strong>
+          <h3>Plan</h3>
+          <p>Prepare test scenarios and test cases for validation.</p>
+        </div>
 
-  <h2 class="section-title projects-heading">
-    Work that shows
-    <span>what I practice.</span>
-  </h2>
+        <div class="process-card">
+          <strong>03</strong>
+          <h3>Execute</h3>
+          <p>Run tests, identify defects and document findings.</p>
+        </div>
 
-  <div class="project-list">
+        <div class="process-card">
+          <strong>04</strong>
+          <h3>Verify</h3>
+          <p>Retest fixes and perform regression testing.</p>
+        </div>
 
-    <a
-      class="project"
-      href="https://github.com/sadaruddin-prog/SQA-Automation-Testing"
-      target="_blank"
-      rel="noopener"
-    >
-
-      <span class="project-number">01</span>
-
-      <div>
-        <h3>SauceDemo Automation Testing</h3>
-        <p>Playwright · Python · Pytest · Page Object Model</p>
       </div>
+    </div>
+  </section>
 
-      <span class="project-arrow">↗</span>
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
 
-    </a>
+        <div>
+          <div class="section-label">Get In Touch</div>
+          <h2 class="section-title">Let's Improve Software Quality.</h2>
+          <p>
+            Open to Junior SQA opportunities, internships
+            and professional connections.
+          </p>
+        </div>
 
-    <a
-      class="project"
-      href="https://github.com/sadaruddin-prog/SQA-API-Testing-Project"
-      target="_blank"
-      rel="noopener"
-    >
+        <a class="btn btn-primary"
+           href="mailto:YOUR_EMAIL@example.com">
+          Contact Me ↗
+        </a>
 
-      <span class="project-number">02</span>
-
-      <div>
-        <h3>API Testing Project</h3>
-        <p>Postman · REST API · JSONPlaceholder</p>
       </div>
-
-      <span class="project-arrow">↗</span>
-
-    </a>
-
-    <a
-      class="project"
-      href="https://github.com/sadaruddin-prog/Technify-Website-Automation-Testing"
-      target="_blank"
-      rel="noopener"
-    >
-
-      <span class="project-number">03</span>
-
-      <div>
-        <h3>Technify Website Testing</h3>
-        <p>Website QA · Test Scenarios · Automation</p>
-      </div>
-
-      <span class="project-arrow">↗</span>
-
-    </a>
-
-  </div>
-
-  <a
-    class="github-link"
-    href="https://github.com/sadaruddin-prog"
-    target="_blank"
-    rel="noopener"
-  >
-    EXPLORE ALL PROJECTS ↗
-  </a>
-
-</section>
-
-<!-- PROCESS -->
-
-<section class="process">
-
-  <div class="section-top">
-    <span class="section-number">04</span>
-    <span class="section-label">MY WORKFLOW</span>
-  </div>
-
-  <h2 class="section-title process-heading">
-    From requirements
-    to <span class="serif">reliable results.</span>
-  </h2>
-
-  <div class="process-grid">
-
-    <div class="process-item">
-      <span>01 / UNDERSTAND</span>
-      <h3>Analyze</h3>
-      <p>Understand requirements and expected application behavior.</p>
     </div>
+  </section>
 
-    <div class="process-item">
-      <span>02 / EXECUTE</span>
-      <h3>Test</h3>
-      <p>Execute test cases and explore different application scenarios.</p>
-    </div>
-
-    <div class="process-item">
-      <span>03 / DOCUMENT</span>
-      <h3>Report</h3>
-      <p>Document bugs with clear steps and supporting evidence.</p>
-    </div>
-
-    <div class="process-item">
-      <span>04 / VALIDATE</span>
-      <h3>Retest</h3>
-      <p>Verify fixes and perform regression testing.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-
-  <div class="section-top">
-    <span class="section-number">05</span>
-    <span class="section-label">LET'S CONNECT</span>
-  </div>
-
-  <h2 class="contact-heading">
-    LET'S MAKE<br>
-    SOFTWARE <span>BETTER.</span>
-  </h2>
-
-  <p class="contact-description">
-    Interested in working together or have a QA opportunity?
-    Feel free to connect with me.
-  </p>
-
-  <!-- Replace the email below with your real email -->
-
-  <a
-    class="contact-link"
-    href="mailto:YOUR_EMAIL@example.com"
-  >
-    SEND ME AN EMAIL ↗
-  </a>
-
-</section>
-
-<!-- FOOTER -->
+</main>
 
 <footer>
+  <div class="container footer-content">
 
-  <span>© 2026 SADARUDDIN. ALL RIGHTS RESERVED.</span>
+    <p>© 2026 Sadaruddin. All rights reserved.</p>
 
-  <div class="footer-links">
-
-    <a
-      href="https://github.com/sadaruddin-prog"
-      target="_blank"
-      rel="noopener"
-    >GITHUB ↗</a>
-
-    <a
-      href="https://www.linkedin.com/in/sadaralimahar/"
-      target="_blank"
-      rel="noopener"
-    >LINKEDIN ↗</a>
+    <div class="socials">
+      <a href="https://github.com/sadaruddin-prog" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sadaralimahar/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
 
   </div>
-
-  <span>BUILT WITH QUALITY IN MIND.</span>
-
 </footer>
 
 </body>
